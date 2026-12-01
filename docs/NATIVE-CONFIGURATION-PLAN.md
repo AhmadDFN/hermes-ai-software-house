@@ -1,6 +1,6 @@
 # Native Configuration Plan — Roadmap N01–N09
 
-- **Status:** PLANNING — N01-N02 selesai; N03 selesai; N04-N06 menunggu persetujuan
+- **Status:** N01–N06 selesai sesuai scope. N06: config keenam profile dan board pilot diterapkan (OFFLINE_VERIFIED). N07 runtime smoke menunggu Owner.
 - **Tanggal:** 2026-12-01
 - **Acuan:** MASTER-DESIGN v0.4, NATIVE-CAPABILITY-MATRIX
 - **Pivoted from:** IMPLEMENTATION-PLAN P04–P18 (superseded/deferred)
@@ -13,8 +13,8 @@
 | N02 | A1-lite: persetujuan membuat profile | YA (profiles dir baru; config per-profile) | Tidak |
 | N03 | A1-lite: persetujuan menulis SOUL.md per-profile | YA (file profile) | Tidak |
 | N04 | A1-lite: persetujuan membuat skill | YA (skills dir profile) | Tidak |
-| N05 | Persetujuan plugin: advanced-delegation | YA (install plugin) | Tidak |
-| N06 | A1-lite: board init + config keys pilot | YA (kanban.db + config per-profile) | Tidak |
+| N05 | Evaluasi read-only + draft + koreksi dokumen/skill | Hanya koreksi terbatas skill organisasi; tanpa install/aktivasi | Tidak |
+| N06 | A1-lite: config keenam profile + board pilot kosong | Config per-profile via CLI; board ai-house-pilot; runtime NOT RUN | Tidak |
 | N07 | Owner supervision + A2/A3 provider | YA (profile aktif + kanban dispatch) | Tidak (supervised) |
 | N08 | Tidak (read + reports) | Tidak | Tidak |
 | N09 | Persetujuan terpisah (masa depan) | YA | YA (VPS/cloud) |
@@ -146,14 +146,14 @@
 
 **Fitur native (PLUGIN):** `delegation.backend: model_map` atau `profile_routes`.
 
-**Lokasi:** config.yaml `delegation.*` + plugin install.
+**Lokasi:** draft docs/drafts/N05-profile-overlays.yaml. Plugin sudah ada; tidak diinstal ulang.
 
 **GUI:** `hermes delegation config` (CLI) atau `/delegation` slash command (chat).
 
 **Evaluasi:**
 - model_map: pilihan untuk route "economical" (GLM Flash) vs "reasoning" (strong model) vs "plus" (Codex)
 - profile_routes: subagent berjalan sebagai profile — model/credential/SOUL/skills/terminal terpisah
-- Trade-off: profile_routes lebih isolated tetapi share credentials dari profile yang listed
+- Satu backend per skema sesi. Profile route memakai resolver milik target; shared login tetap mungkin, bukan sandbox. Tier persisten dipilih pada kartu Kanban.
 - Compatibility: v0.23.5 ≥ 0.22.5 (compatible)
 
 **Acceptance criteria:**
@@ -162,9 +162,9 @@
 - AC-N05-3: Plugin tidak dipasang tanpa persetujuan Owner
 - AC-N05-4: Jika dipasang, profile_routes hanya list profile yang aman untuk share credentials
 
-**Risiko:** Plugin install = mengubah instalasi Hermes. Profile routes share credentials — batasan keamanan.
+**Risiko:** ketersediaan provider, tool, MCP dan akses file efektif belum terbukti untuk worker. Periksa sebelum aktivasi.
 
-**Approval:** Persetujuan plugin (explicit Owner).
+**Approval:** Evaluasi N05 diizinkan; aktivasi, N06 dan smoke memerlukan persetujuan terpisah.
 
 ---
 
@@ -266,10 +266,10 @@
 | SOUL.md per-profile | — | YA | — | GUI create unverified |
 | Kanban lifecycle | YA (CLI) | YA | — | Review gate binding custom |
 | Delegation default | YA | YA | — | — |
-| Model routes / profile routes | — | — | advanced-delegation | Belum terpasang |
+| Model routes / profile routes | — | — | advanced-delegation | Plugin tercatat enabled, backend default; dua backend alternatif tidak diaktifkan |
 | /review command | — | YA (docs) | — | Belum dieksekusi |
 | Hard budget enforcement | — | — | — | NONE native |
 | Sandbox isolation | — | — | — | NONE (deferred) |
-| Fallback chain | YA (CLI) | YA | — | NOT CONFIGURED |
+| Fallback chain | YA (CLI) | YA | — | Default memiliki satu entry menurut N01; per-role belum diuji |
 | Credential pools | — | YA (docs) | — | NOT CONFIGURED |
 | Dashboard | YA | — | — | Profile create via GUI unverified |

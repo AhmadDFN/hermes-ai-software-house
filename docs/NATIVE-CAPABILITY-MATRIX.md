@@ -54,8 +54,9 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | Skills install CLI | SOURCE | `hermes skills install` | docs | Tidak dieksekusi |
 | Superpowers bundle | VERIFIED | plugins/superpowers v7.0.2 | install-metadata | TIDAK pinned (B-02); pre_llm_call hook |
 | RTK rewrite | VERIFIED | plugins/rtk-rewrite 1.0.1 pinned | install-metadata | pre_tool_call; fails open; rtk binary aktif? UNKNOWN |
-| advanced-delegation:model-routing skill | UNKNOWN | skill catalog (system) | visible in skills_list | Plugin official; aktivasi UNKNOWN; compatible v0.23.5 (needs ≥0.22.5); N05 |
-| Custom skill creation | SOURCE | skills/<name>/SKILL.md | docs | N04 |
+| advanced-delegation:model-routing | DOCUMENTED / SOURCE | plugin official 1.2.0 | manifest, registrasi | N01: enabled dengan backend default; bukan runtime proof |
+| Skill organisasi | CONFIGURED | profiles/*/skills/ai-house | periksa SKILL.md N05 | project-management + cost-intelligence: ASPRI/Supervisor; escalation-handoff: semua enam role; quality-gate: ASPRI/Supervisor/Tester/Reviewer |
+| Project Room native | SOURCE / LIMITED | session.create, session.resume; POST /api/sessions | laporan N05 | API row bukan tab Desktop. Asosiasi workspace via cwd; otomasi oleh chat ASPRI UNKNOWN |
 
 ## 5. Memory
 
@@ -94,8 +95,8 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | delegation.model / delegation.provider | SOURCE | config.yaml top-level | docs + tool | Route subagents ke model/provider berbeda |
 | delegation.max_concurrent_children | SOURCE | config.yaml | docs | Concurrency cap; set konservatif |
 | delegation.fallback_providers | SOURCE | config.yaml | docs | Per-delegation fallback chain |
-| Model routes (model_map) | PLUGIN ENABLED / NOT CONFIGURED | `delegation.backend: model_map` | config: backend=default | Official plugin enabled; backend not set to model_map; runtime UNKNOWN (B-13) |
-| Profile routes (profile_routes) | PLUGIN ENABLED / NOT CONFIGURED | `delegation.backend: profile_routes` | config: backend=default | Same; not configured |
+| Model routes (model_map) | PLUGIN ENABLED / NOT CONFIGURED | `delegation.backend: model_map` | N06: backend=default pada lima profile; model_map tidak digunakan | | Official plugin enabled; backend not set to model_map; runtime UNKNOWN (B-13) |
+| Profile routes (profile_routes) | CONFIGURED (ASPRI) | `delegation.backend: profile_routes` | N06: ASPRI default=supervisor; runtime NOT RUN | Schema cocok source; lima profile lain=defaultgured |
 | `/delegation` slash command | PLUGIN ENABLED | advanced-delegation | plugins list | Available; not executed |
 | `hermes delegation config` | VERIFIED | `hermes delegation config --show` | CLI output | "Delegation mode: Default" |
 | Desktop Commander | NONE (excluded) | — | Owner decision | Bukan dependency project |
@@ -109,9 +110,9 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | custom provider (tamsroute) active | VERIFIED | config.yaml custom_providers | ~50 model asli (glm-5.3-flash, gpt-6-astra, deepseek-v4-pro, dll.) |
 | Codex OAuth adapter | VERIFIED ACTIVE | `hermes fallback list`: "Primary: gpt-6.2-sol (via openai-codex)" | Entitlement UNKNOWN |
 | Fallback providers | VERIFIED ACTIVE | `hermes fallback list`: 1 entry (glm-5.2 tamsroute) | CHANGED vs P01 (was absent) |
-| Advanced Delegation plugin | VERIFIED ENABLED | plugins.enabled list | Backend=default; model_map/profile_routes not configured; runtime UNKNOWN (B-13) |
+| Advanced Delegation plugin | VERIFIED ENABLED | plugins.enabled list | N06: ASPRI backend=profile_routes (supervisor route); lainnya=default; runtime NOT RUN (B-13) |
 | Auxiliary models per fungsi | VERIFIED | config.yaml auxiliary.* | All glm-5.3-flash/tamsroute; reasoning_effort=high |
-| MoA (Mixture of Agents) | VERIFIED CLI | `hermes moa` | CLI help | Provider/model slots; tidak dieksekusi |
+| MoA (Mixture of Agents) | DISABLED (org profiles) | `moa.enabled: false` per-profile | N06: keenam profile organisasi MoA off; default profile masih enabled |
 | model_cost_guard | LIMITED | hermes_cli/model_cost_guard.py | source | Warning only; bukan hard cap (H1) |
 | `hermes model` (interactive picker) | VERIFIED CLI | `hermes model` | CLI help | --refresh; OAuth flows |
 | Per-task model override (Kanban) | VERIFIED CLI | `hermes kanban set-model` | CLI help | Eskalasi tanpa profile penggandaan |
@@ -155,7 +156,7 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | `hermes profile export` | VERIFIED CLI | `hermes profile export` | CLI help | Per-profile archive |
 | Cron jobs | VERIFIED CLI | `hermes cron` | CLI help + cron/ dir | executions.db; per-job model override |
 
-## Ringkasan status per kategori
+## Ringkasan status per kategori (baseline historis sebelum N05, bukan hitungan runtime)
 
 | Kategori | VERIFIED | SOURCE | PLUGIN | LIMITED | NONE/UNKNOWN |
 |---|---|---|---|---|---|

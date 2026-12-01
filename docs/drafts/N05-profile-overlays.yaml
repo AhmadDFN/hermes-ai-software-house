@@ -1,0 +1,127 @@
+# DRAFT N05 — NONAKTIF. Nama role adalah indeks dokumen, bukan key config Hermes.
+# Fragmen per profile, bukan file untuk di-merge utuh. Tidak mengatur default profile.
+# Prasyarat di laporan: tool allowlist, MCP, auth, auxiliary, akses dan budget.
+aspri:
+  model:
+    default: gpt-6.2-sol
+    provider: openai-codex
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: profile_routes
+    backends:
+      profile_routes:
+        default: supervisor
+        profiles:
+        - name: supervisor
+          description: Konsultasi teknis sementara; bukan eksekusi kartu.
+supervisor:
+  model:
+    default: gpt-6.2-sol
+    provider: openai-codex
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: default
+    model: glm-5.3-flash
+    provider: custom:tamsroute
+frontend:
+  model:
+    default: glm-5.3-flash
+    provider: custom:tamsroute
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: default
+    model: glm-5.3-flash
+    provider: custom:tamsroute
+backend:
+  model:
+    default: glm-5.3-flash
+    provider: custom:tamsroute
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: default
+    model: glm-5.3-flash
+    provider: custom:tamsroute
+tester:
+  model:
+    default: glm-5.3-flash
+    provider: custom:tamsroute
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: default
+    model: glm-5.3-flash
+    provider: custom:tamsroute
+reviewer:
+  model:
+    default: gpt-6.2-sol
+    provider: openai-codex
+  agent:
+    reasoning_effort: medium
+  fallback_providers: []
+  moa:
+    enabled: false
+  delegation:
+    max_concurrent_children: 1
+    max_iterations: 12
+    child_timeout_seconds: 300
+    max_spawn_depth: 1
+    orchestrator_enabled: false
+    inherit_mcp_toolsets: false
+    fallback_providers: []
+    backend: default
+    model: glm-5.3-flash
+    provider: custom:tamsroute

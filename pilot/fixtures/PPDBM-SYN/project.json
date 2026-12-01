@@ -1,0 +1,9 @@
+{
+  "project_id": "PPDBM-SYN",
+  "workspace_label": "synthetic-admissions",
+  "marker": "FIXTURE_ONLY_PPDBM",
+  "acceptance_criteria": [
+    "Project ID remains PPDBM-SYN",
+    "Only this fixture marker is present"
+  ]
+}

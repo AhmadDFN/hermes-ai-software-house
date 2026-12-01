@@ -6,7 +6,7 @@
 | Fase | Architecture v0.4 (Native-First + Organization Policy) |
 | Roadmap aktif | N01-N09 (lihat docs/NATIVE-CONFIGURATION-PLAN.md) |
 | Roadmap lama | P04-P18 SUPERSEDED; P01-P03 PARTIAL (historical) |
-| Work package aktif | — (N04 selesai; N05-N06 menunggu persetujuan) |
+| Work package aktif | — (N07-A preflight selesai; profile_routes BLOCKED; board pilot diarsipkan; smoke N07-B menunggu Owner) |
 | Hermes baseline | v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 |
 | Default model | gpt-6.2-sol (via Codex OAuth) |
 | Provider primary | openai-codex |
@@ -39,7 +39,7 @@
 1. Kanban max_in_progress = None → tidak ada cap concurrent task di Windows
 2. kanban.auto_decompose = True → risiko pemborosan token
 3. kanban.auto_subscribe_on_create = True → risiko wakeup tidak perlu
-4. Tidak ada fallback_providers
+4. N01 mencatat fallback default glm-5.2 via custom:tamsroute; otorisasi berbayar dan fallback efektif per worker belum terbukti (B-18).
 5. approvals.mode belum diverifikasi runtime (PARTIAL)
 6. superpowers tidak pinned (drift risk)
 7. Native execution middleware dapat short-circuit tetapi exception behavior fail-open (C1 reviewer)

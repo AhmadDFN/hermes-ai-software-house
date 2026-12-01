@@ -1,8 +1,8 @@
 # NEXT-STEPS
 
-## Architecture Pivot v0.3 — Roadmap N01–N09 (PLANNING ONLY)
+## Roadmap native N01–N09 — Master Design v0.4
 
-Menunggu persetujuan Owner untuk mulai N01 (read-only audit). Tidak ada konfigurasi Hermes tanpa persetujuan per fase.
+N01–N06 selesai. N07-A preflight selesai: tool allowlist per profile, MCP disabled, board pilot diarsipkan, fixture sintetis siap. profile_routes BLOCKED sampai explicit toolset subset terverifikasi. N07-B runtime smoke menunggu Owner menetapkan batas biaya.
 
 ### N01 — Native Configuration Audit (SELESAI — 2026-12-01)
 
@@ -34,15 +34,15 @@ Temuan kunci N01:
 - 4 custom skills dibuat: ai-house-project-management, cost-intelligence, escalation-handoff, quality-gate
 - Skills ditempatkan di profiles/<name>/skills/ai-house/ (aspri: 4, supervisor: 4, tester/reviewer: 2 each, frontend/backend: 1 each)
 - Native project tools verified (SOURCE): desktop_project list/create/switch; projects.db per-profile (7x, 0 projects)
-- Session creation: LIMITED (no native programmatic create; implicit via chat; rename for labeling)
+- N04 hanya memeriksa CLI; N05 menemukan native session.create dan POST /api/sessions. Otomasi dari chat ASPRI tetap LIMITED.
 - RV20-RV25 tercatat (D37-D42)
 - SOUL.md updated: aspri (project management), supervisor (project-scoped planning), specialists (skill references)
 - Previous Tasks 10/12: R03+R04 completed in remediation session; session-scoped todo cannot be edited from current session
 - docs/reports/N04-SKILLS-AND-PROJECT-MANAGEMENT.md
 
-### N05-N06 (menunggu persetujuan)
-- N05: Advanced Delegation evaluation (model_map/profile_routes dry-run)
-- N06: Native Kanban workflow design (max_in_progress=2, board structure, project-board link)
+### Setelah N05 (evaluasi selesai; runtime NOT RUN)
+- Tinjau docs/reports/N05-ADVANCED-DELEGATION-EVALUATION.md dan draft enam profile. Aktivasi memerlukan persetujuan terpisah.
+- N06: SELESAI — config keenam profile, board ai-house-pilot, delegation profile_routes ASPRI, MoA off, MCP disabled, kanban pilot
 
 ### N07 (butuh Owner supervision + A2/A3)
 - Controlled pilot project (synthetic, supervised)
@@ -55,15 +55,15 @@ Temuan kunci N01:
 
 ## Keputusan terbuka untuk Owner
 
-1. Persetujuan mulai N01 (read-only)
+1. Otorisasi N06 terpisah; jangan mulai dispatcher.
 2. A2/A3: identifikasi paket token Owner + kontrak tamsroute
 3. D12: pin superpowers revision
-4. D22: persetujuan plugin advanced-delegation (N05)
+4. D22: putuskan aktivasi backend pilot setelah pembatasan akses terbukti; bukan instalasi plugin.
 5. D23: GitHub integration (future)
-6. Role permanen vs subagent decision (N02)
+6. Tetapkan batas biaya, quota bersama, allowlist tool dan route sebelum N07.
 
 ## Housekeeping
 
-- Repo git belum ada commit pertama — commit setelah Owner persetujuan
+- Commit/push tidak termasuk otorisasi N05.
 - Backup P02 (PRIVATE) dipertahankan
 - Semua evidence historis (P01–P03, ADR, review, remediation) tetap sebagai referensi

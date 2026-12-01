@@ -47,4 +47,4 @@ Roadmap P04–P18 telah superseded oleh Architecture Pivot v0.3 (Native-First). 
 
 ## Status keseluruhan
 
-Phase 0 (P01-P03) PARTIAL (historical). N01 audit selesai. N02 profiles dibuat (6 profiles, CONFIGURED-AUTH PENDING). N03 organization policy v0.4 selesai (RV15-RV19, SOUL.md refined, documentation drift fixed). N04 skills + native project management selesai (RV20-RV25, 4 custom skills, native project verification, session capability mapped). N05-N06 menunggu persetujuan.
+Phase 0 (P01-P03) PARTIAL (historical). N01 audit selesai. N02: enam profile CONFIGURED-AUTH PENDING. N03 dan N04: policy RV01–RV25 dan empat skill. N05: kontrak source, draft enam role dan rencana uji. N06: config keenam profile diterapkan (delegation profile_routes ASPRI, MoA off, MCP off, kanban pilot board). Runtime smoke NOT RUN; N07 menunggu Owner.

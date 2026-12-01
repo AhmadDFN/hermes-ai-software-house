@@ -73,4 +73,12 @@ Keputusan arsitektur dan operasional. Status lifecycle: PROPOSED → OWNER_APPRO
 | D42 | RV25 Project-Based Kanban Board | OWNER_APPROVED | Owner N04: target N06 |
 | D43 | 4 custom skills created (project-management, cost-intelligence, escalation-handoff, quality-gate) | CONFIGURED | N04: minimum non-duplicative skills |
 | D44 | Native desktop_project tool verified (SOURCE) | SOURCE | N04: project_tools.py inspected |
-| D45 | No native programmatic session creation (LIMITED) | LIMITED | N04: sessions implicit via chat; rename for labeling |
+| D45 | N04: create programatis tidak ditemukan via CLI; koreksi bukti N05, bukan perubahan RV22 | SOURCE / LIMITED | RPC session.create dan Sessions API tersedia di source; akses otomatis dari percakapan ASPRI dan fokus Desktop belum terbukti |
+| D46 | N06: Config keenam profile diterapkan (delegation, MoA, MCP, kanban) | OFFLINE_VERIFIED | 50 config set exit 0; dibaca kembali dan cocok; runtime NOT RUN |
+| D47 | N06: ASPRI profile_routes aktif dengan default=supervisor | CONFIGURED | delegation.backends.profile_routes.default=supervisor; schema cocok source; runtime activation N07 |
+| D48 | N06: Board ai-house-pilot dibuat kosong; review_dispatlse; downstream QA card sebagai satu-satunya mekanisme review | CONFIGURED | 0 tasks; stats verified; satu jalur review dipilih |
+| D49 | N07-A: platform_toolsets.cli eksplisit + no_mcp per profile | OFFLINE_VERIFIED | 6 profile; tools list cocok; MCP hostinger.enabled=false per-profile |
+| D50 | N07-A: Board ai-house-pilot diarsipkan (0 tasks, recoverable) | CONFIGURED | Dispatcher tidak menyapu board archived; board DB intact di _archived/ |
+| D51 | N07-A: profile_routes BLOCKED; delegation dihapus dari ASPRI CLI allowlist | BLOCKED | Route configured tetapi tidak dapat dipanggil dari sesi ASPRI baru sampai toolset subset terverifikasi |
+| D52 | N07-A: fallback_providers=[] + auxiliary.free_only=true per profile | OFFLINE_VERIFIED | Mencegah fallback inherited dan OpenRouter paid lane untuk auxiliary |
+| D53 | N07-A: Fixture PPDBM-SYN dan MOODLE-SYN siap (4/4 test PASS) | OFFLINE_VERIFIED | Deterministic tests lulus; no production data

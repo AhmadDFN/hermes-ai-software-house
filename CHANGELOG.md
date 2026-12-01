@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## N07-A — Pilot Preflight & Access Readiness
+
+Tool allowlist per profile via platform_toolsets.cli + no_mcp. Hostinger MCP disabled per-profile (enabled=false). fallback_providers=[] dan auxiliary.free_only=true pada keenam profile. Board ai-house-pilot diarsipkan (0 tasks, recoverable). Delegation dihapus dari ASPRI CLI allowlist; profile_routes configured tapi BLOCKED. Skill escalation-handoff diperbarui dengan instruksi toolset eksplisit. Fixture PPDBM-SYN dan MOODLE-SYN dibuat (4/4 test PASS). Snapshot: backups/N07-A-before-20261201-195443.zip.
+
+## N06 — Native Configuration, Delegation & Kanban
+
+Config keenam profile diterapkan via `hermes -p <role> config set`. ASPRI: backend=profile_routes, default route=supervisor. Supervisor+FE+BE+Tester+Reviewer: backend=default. MoA off, Hostinger MCP off, inherit_mcp_toolsets=false, child_timeout=300s, max_iterations=12, max_spawn_depth=1, orchestrator_enabled=false. Board pilot `ai-house-pilot` dibuat kosong (0 tasks). review_dispatch=false (downstream QA card sebagai satu-satunya mekanisme review). Default profile tidak diubah. Snapshot: backups/N06-before-20261201-190639.zip.
+
+## N05 — Evaluasi delegasi dan session (tanpa aktivasi)
+
+Koreksi kesimpulan N04: Desktop RPC membuat/membuka sesi; Sessions API membuat row. Kemampuan ASPRI melakukan perpindahan UI sendiri belum terbukti. Draft memilih profile route untuk brief sementara dan override per kartu untuk tier. Dua skill existing diselaraskan. Lokasi snapshot sebelum edit dan prosedur pemulihan: docs/reports/N05-ADVANCED-DELEGATION-EVALUATION.md. Laporan historis N03–N04 tidak ditulis ulang.
+
 ## 2026-12-01 — N04 Skills & Native Project Management selesai
 
 - 4 custom skills dibuat (non-duplicative): ai-house-project-management, ai-house-cost-intelligence, ai-house-escalation-handoff, ai-house-quality-gate

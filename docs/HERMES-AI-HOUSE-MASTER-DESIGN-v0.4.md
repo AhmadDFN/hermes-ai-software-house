@@ -160,7 +160,7 @@ Konfigurasi portabel (profiles = direktori, skills = file, boards = SQLite, SOUL
 |---|---|---|---|
 | RV20 | Automatic Project Recognition | OWNER_APPROVED | N04: ASPRI SOUL.md + skill project-management |
 | RV21 | ASPRI as Project Lifecycle Manager | OWNER_APPROVED | N04: ASPRI SOUL.md + skill project-management |
-| RV22 | Project-Based Session Organization | OWNER_APPROVED | N04: Main Office + Project Room hybrid (LIMITED: no native auto session create) |
+| RV22 | Project-Based Session Organization | OWNER_APPROVED | Main Office + Project Room hybrid; N05: create/resume ada pada source Desktop/Gateway, otomasi dari chat ASPRI tetap LIMITED |
 | RV23 | Project Workspace & Context Separation | OWNER_APPROVED | N04: native desktop_project create/switch; SOUL.md policy |
 | RV24 | Project Reuse & Duplicate Prevention | OWNER_APPROVED | N04: skill project-management duplicate prevention section |
 | RV25 | Project-Based Kanban Board | OWNER_APPROVED (target N06) | N04: policy; native Kanban board per-project = N06 |

@@ -1,0 +1,9 @@
+{
+  "project_id": "MOODLE-SYN",
+  "workspace_label": "synthetic-learning",
+  "marker": "FIXTURE_ONLY_MOODLE",
+  "acceptance_criteria": [
+    "Project ID remains MOODLE-SYN",
+    "Only this fixture marker is present"
+  ]
+}
