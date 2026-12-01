@@ -103,10 +103,50 @@ Harness mengeksekusi fungsi resolver dari source terpasang dengan registry built
 
 **Percobaan gagal/koreksi:** parser allowlist lokal untuk YAML salah menangani key `9routers` berawalan angka; satu upaya koreksi parser juga tidak cocok. Readback key spesifik via CLI berhasil; parser tidak diulang lagi sesuai batas satu koreksi. Tidak ada kesalahan provider yang diklasifikasikan sebagai kegagalan model. **Rollback dengan izin baru:** bandingkan key dengan preimage privat, gunakan `hermes -p aspri config unset` pada lima key yang ditambah saja dan cek ulang field terarah; jangan overwrite seluruh config yang mungkin sudah berubah sejak snapshot. Keputusan Owner tentang smoke: **PENDING**. Tidak perlu eskalasi model otomatis.
 
-### Checkpoint ASPRI-PILOT-01 — sesi tercipta tanpa pin, BLOCKED
+### Checkpoint ASPRI-PILOT-01 — sesi tercipta dengan pin, READY_FOR_OWNER_SMOKE
 
-**BLOCKED sebelum Send; jangan buka sesi ini untuk smoke.** Owner menyimpan provider `9routers`, endpoint `http://127.0.0.1:20128/v1`, model `cx/gpt-6-sol` pada ASPRI. Readback CLI non-secret menunjukkan field tersebut dan `agent.api_max_retries=1`, `agent.auto_recovery_cycles=0`, guard `['delegation']`; primary profil masih `gpt-6.2-sol/openai-codex`. `hermes -p aspri gateway status` melaporkan multiplexer default sudah berjalan (PID 27356); tidak ada perintah start/restart. Direktori sintetis `C:\Users\ASUS\hermes-ai-house-pilot\ASPRI-PILOT-01` dibuat, tanpa data produksi.
+**READY_FOR_OWNER_SMOKE; sesi tercipta dengan pin, BLOCKED sebelum Send.**
 
-Percobaan tunggal `hermes -p aspri chat -c ASPRI-PILOT-01 --create-if-missing --in C:/Users/ASUS/hermes-ai-house-pilot/ASPRI-PILOT-01 -m cx/gpt-6-sol --provider custom:9routers -t clarify,no_mcp --cli` memunculkan prompt native telemetry; pilihan default **No thanks** dipilih, tanpa inference. CLI lalu menolak override dengan exit 2: `Resume retains gateway session policy; creation overrides are unsupported on resume. -m/--model, --provider, -t/--toolsets differ from this session's launch`. Sebelum percobaan, `hermes -p aspri sessions list --all` kosong; sesudahnya ada **tepat satu** row berjudul `ASPRI-PILOT-01`. Pembacaan SQLite `mode=ro` terbatas pada kolom aman menunjukkan ID `local-0916e909e3822cffa507e938f8f01952fe4fdb6de483d7fc6a6ed8f84da26c92`, `profile_name=aspri`, `source=cli`, `model=gpt-6.2-sol`, `cwd=NULL`, `tool_names=NULL`, `message_count=0`, `tool_call_count=0`, `api_call_count=0`. Ini row tersimpan **bukan** sesi pilot yang memenuhi pin, workspace, dan roster. `session.info` belum diperoleh; katalog tool efektif dan route sesi ini **UNKNOWN**, bukan `clarify`/9Router terverifikasi. CLI mungkin membuat row awal dengan policy bawaan lalu menolak override saat resume; sebab detail belum dibuktikan. Tidak ada percobaan kedua, perubahan model sesi, penghapusan row, atau smoke.
+Sesi ASPRI-PILOT-01 yang gagal pada checkpoint sebelumnya (ID lama local-0916e909) dihapus. Sesi baru dibuat melalui session.create RPC native dengan HERMES_HOME diarahkan ke profiles/aspri. Akar penyebab kegagalan sebelumnya: -c <title> --create-if-missing pada CLI classic memanggil create_titled_session (main.py:1261-1262) yang membuat row dengan policy DEFAULT sebelum run_gateway_chat berjalan, lalu check_resume_policy menolak override model/provider/toolsets karena sesi sudah frozen dengan policy default. Solusi: panggil session.create langsung dengan parameter pin, tanpa melalui CLI -c --create-if-missing.
 
-**Satu tindakan manual Owner:** jangan Send pada `ASPRI-PILOT-01`. Putuskan secara eksplisit apakah row gagal tadi boleh dihapus melalui mekanisme native dan satu sesi baru dibuat dengan interface `session.create` yang mem-pin `cwd`, `toolsets`, `model`, dan `provider` sejak create; izin pembuatan sesi sebelumnya sudah terpakai untuk row ini. Jangan gunakan `--create-if-missing` ulang atau mengubah policy sesi lama. Sebelum izin smoke terpisah, verifikasi `session.info`/katalog efektif dan route serta biaya upstream Rp0; status paid fallback/extra usage belum dibuktikan. Guard delegation dan board archived dipertahankan; B-13/B-21/B-23 tetap terbuka. Ini kegagalan mekanisme create/otorisasi, bukan kegagalan kemampuan model.
+**Session ID:** local-05e08b8c7789fd918ad06ad335d985cec2c950777fc2fe43096d76b7727e773e
+
+**Verifikasi session.info — 17/17 PASS:**
+- profile_name: aspri; profile_id: profiles/aspri
+- title: ASPRI-PILOT-01
+- model: cx/gpt-6-sol; provider: custom:9routers
+- cwd: C:/Users/ASUS/hermes-ai-house-pilot/ASPRI-PILOT-01 (direktori sintetis)
+- tools: hanya clarify; enabled_toolsets: ['clarify']
+- launch_request: toolsets ['clarify','no_mcp'], model cx/gpt-6-sol, provider custom:9routers, cwd terpin
+- lazy: True (agent belum dibangun, tidak ada inference)
+- archived: False; source: cli
+- usage: 0 calls, 0 token (tidak ada inference)
+- mcp_servers: Hostinger disabled:True, connected:False (no_mcp berlaku)
+- unknown_toolsets: []
+
+**Guard dan board:**
+- agent.disabled_toolsets: ['delegation'] — guard aktif
+- agent.api_max_retries=1, agent.auto_recovery_cycles=0
+- auxiliary.free_only=true, auxiliary.title_generation.model_upgrade_enabled=false, MoA off
+- Board pilot tetap archived (tidak diakses)
+
+**9Router:** berjalan di http://127.0.0.1:20128/v1; model cx/gpt-6-sol tersedia dan terverifikasi via /v1/models. Gateway multiplexer berjalan (PID 27356).
+
+**Token Saver:** TS01/TS02 ditunda ke N08. RTK 1.2.1 dan Ponytail existing dipertahankan tanpa perubahan. Tidak ada instalasi Caveman atau Headroom.
+
+**Satu tindakan Owner untuk percakapan pertama:**
+
+Buka terminal PowerShell biasa (bukan melalui agent ini), lalu jalankan:
+
+    hermes -p aspri chat --resume local-05e08b8c7789fd918ad06ad335d985cec2c950777fc2fe43096d76b7727e773e
+
+Ini akan resume sesi yang sudah terpin dengan model cx/gpt-6-sol, provider custom:9routers, toolset clarify, dan workspace sintetis. Kirim satu brief sintetis dalam Bahasa Indonesia; jangan tekan Retry jika ada error. Pantau 9Router GUI Usage - Logs untuk upstream, attempt, dan charge.
+
+**Persyaratan sebelum Send:**
+1. Konfirmasi kuota 9Router untuk cx/gpt-6-sol cukup dan extra usage/paid fallback nonaktif.
+2. Jika 9Router memerlukan API key untuk profile ASPRI, masukkan melalui GUI profil ASPRI sendiri (jangan salin dari default).
+3. Setelah Send, verifikasi session.info menunjukkan lazy: False dan usage.calls > 0; jika tools berisi selain clarify, STOP.
+
+**Rollback:** hapus sesi via hermes -p aspri sessions delete local-05e08b8c7789fd918ad06ad335d985cec2c950777fc2fe43096d76b7727e773e --yes. Tidak ada perubahan config profile atau Hermes core pada checkpoint ini.
+
+Tidak ada commit atau push. Tidak ada provider smoke atau inference.

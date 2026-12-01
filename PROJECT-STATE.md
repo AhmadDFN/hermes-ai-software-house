@@ -8,10 +8,10 @@
 | Roadmap lama | P04-P18 SUPERSEDED; P01-P03 PARTIAL (historical) |
 | Work package aktif | — (N07-B Targeted Recovery: standalone ASPRI NO-GO/NOT RUN; roster Desktop dan batas transport belum terbukti; board pilot tetap archived) |
 | Hermes baseline | v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 |
-| Default model | gpt-6.2-sol (via Codex OAuth) |
-| Provider primary | openai-codex |
+| Default model | hermes-eco (CLI readback; Desktop Commander mencatat hermes-smart) |
+| Provider primary | 9routers (ketujuh profile; diset manual oleh Owner via GUI, OFFLINE_VERIFIED via CLI tanpa runtime test) |
 | Provider fallback | Default terpisah; enam organization profiles: list primary `[]` tersimpan, route runtime belum diverifikasi |
-| Profiles aktif | 7 total: default (active, gpt-6.2-sol) + 6 new (aspri, supervisor, frontend, backend, tester, reviewer) |
+| Profiles aktif | 7 total (OFFLINE_VERIFIED): default (`9routers/hermes-eco`, DC: `hermes-smart`), aspri (`9routers/cx/gpt-6-sol`, DC: `hermes-smart`), supervisor (`9routers/hermes-smart`), frontend/backend/tester (`9routers/hermes-eco`), reviewer (`9routers/hermes-independent-reviewer`) |
 | Custom skills | 4: ai-house-project-management, cost-intelligence, escalation-handoff, quality-gate |
 | Master Design | v0.4 (docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.4.md) — OWNER_APPROVED + RV20-RV25 (N04) |
 | Pilot repo | D:\dany-hermes-ai-house\pilot |

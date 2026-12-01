@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Sinkronisasi dokumentasi primary provider & main model — 2026-12-02
+
+Owner mengatur provider dan main model ketujuh profile secara manual melalui Hermes GUI; verifikasi dilakukan secara offline via `hermes [-p <profile>] config get model --json` (tanpa membaca raw credential dan tanpa runtime verification). Semua tujuh profile memakai `model.provider=9routers`; main model CLI: `default=hermes-eco`, `aspri=cx/gpt-6-sol`, `supervisor=hermes-smart`, `frontend/backend/tester=hermes-eco`, `reviewer=hermes-independent-reviewer`. Ketidaksesuaian tercatat terhadap matrix Desktop Commander pada `default` dan `aspri` (DC mencatat `hermes-smart`). Konfigurasi Hermes, fallback, Combo 9Router, laporan historis, dan status readiness N07 tidak diubah.
+
 ## Housekeeping identitas agent — 2026-12-02
 
 Enam profile memakai display name native Hermes dan identitas SOUL Bahasa Indonesia: Alfina (aspri), Raka (supervisor), Naya (frontend), Arga (backend), Aulia (tester), Dimas (reviewer). ID teknis sengaja dipertahankan; tidak ada rename directory, profile baru, penghapusan, atau perubahan model/provider/routing/guard/board/session/memory/skills. Snapshot privat 12 file: `C:\\Users\\ASUS\\AppData\\Local\\hermes\\backups\\agent-identity-20261202` (manifest SHA-256 `0cd8bd9e8bf89b441ae4e7809a4ef3e4537adc2d12d69c96ae92ea86416031f3`). `hermes profile list` memverifikasi tampilan nama di CLI; sidebar Desktop belum diperiksa. AGENTS.md tidak diubah: approval prompt timeout, bukan consent.

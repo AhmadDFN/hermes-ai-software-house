@@ -38,16 +38,19 @@ Owner (Desktop Chat)
 
 Custom gateway, control plane, ledger, dashboard, sandbox = DEFERRED. Kontrol biaya = manual oversight + provider limits + Owner approval (D21). SOUL.md/profile/prompt BUKAN security isolation (D28).
 
-## 4. Struktur Organisasi (N02 — CONFIGURED)
+## 4. Struktur Organisasi (Primary Provider & Model Sync — OFFLINE_VERIFIED)
 
-| Role | Nama tampilan | ID profile | Model default | Provider | Status |
+| Role | Nama tampilan | ID profile | Model default (CLI readback) | Provider | Status |
 |---|---|---|---|---|---|
-| Executive Personal Assistant | Alfina | aspri | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
-| Technical Supervisor | Raka | supervisor | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
-| Frontend Engineer | Naya | frontend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Backend Engineer | Arga | backend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Quality Assurance Engineer | Aulia | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Independent Reviewer | Dimas | reviewer | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
+| Default (root) | Default | default | hermes-eco (DC: hermes-smart) | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Executive Personal Assistant | Alfina | aspri | cx/gpt-6-sol (DC: hermes-smart) | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Technical Supervisor | Raka | supervisor | hermes-smart | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Frontend Engineer | Naya | frontend | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Backend Engineer | Arga | backend | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Quality Assurance Engineer | Aulia | tester | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Independent Reviewer | Dimas | reviewer | hermes-independent-reviewer | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+
+Catatan sinkronisasi: konfigurasi provider dan main model dilakukan manual oleh Owner melalui Hermes GUI dan diverifikasi secara offline via `hermes [-p <profile>] config get model --json` tanpa membaca credential. Ditemukan ketidaksesuaian pada `default` (`hermes-eco` CLI vs `hermes-smart` Desktop Commander) dan `aspri` (`cx/gpt-6-sol` CLI vs `hermes-smart` Desktop Commander); lima profile lain cocok. Tidak ada klaim runtime verification.
 
 | Documentation | on-demand subagent/skill | — | — | — | — |
 | Knowledge Manager | on-demand skill/aux | — | — | — | — |
@@ -93,6 +96,8 @@ Usulan awal: maksimal 2 attempt total per tier (POLICY PILOT, belum diratifikasi
 Structured handoff: Project ID, Task ID, Attempt ID, current tier+model, objective, AC, changed files/checkpoint, test results, error evidence, reviewer findings, previous attempts, remaining budget, recommended next action.
 
 ## 7. Model & Provider Strategy
+
+Catatan konfigurasi aktual: primary provider ketujuh profile saat ini adalah `9routers` sesuai Bagian 4 (diatur manual Owner via GUI, `OFFLINE_VERIFIED` tanpa klaim runtime); tabel di bawah merupakan rancangan tier kebijakan.
 
 | Tier | Kandidat model | Provider |
 |---|---|---|

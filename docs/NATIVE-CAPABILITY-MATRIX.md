@@ -106,9 +106,9 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | Fitur | Status | Lokasi/Config | Bukti | Catatan |
 |---|---|---|---|---|
 | 38 provider adapters | VERIFIED | plugins/model-providers/ | filesystem | custom, openai-codex, zai, anthropic, google, openrouter, deepseek, dll. |
-| model.default | `gpt-6.2-sol` via Codex OAuth | VERIFIED | config.yaml + `hermes fallback list` | CHANGED vs P01 (was glm-5.2) |
-| custom provider (tamsroute) active | VERIFIED | config.yaml custom_providers | ~50 model asli (glm-5.3-flash, gpt-6-astra, deepseek-v4-pro, dll.) |
-| Codex OAuth adapter | VERIFIED ACTIVE | `hermes fallback list`: "Primary: gpt-6.2-sol (via openai-codex)" | Entitlement UNKNOWN |
+| model.default (7 profiles) | OFFLINE_VERIFIED (no runtime check) | `hermes [-p <profile>] config get model --json` | CLI readback + manual GUI Owner | `9routers`: `default=hermes-eco` (DC: `hermes-smart`), `aspri=cx/gpt-6-sol` (DC: `hermes-smart`), `supervisor=hermes-smart`, `frontend/backend/tester=hermes-eco`, `reviewer=hermes-independent-reviewer` |
+| active primary provider (`9routers`) | OFFLINE_VERIFIED | `model.provider=9routers` pada 7 profile | CLI readback (`config get model --json`) | `config get provider` tidak diset top-level; konektivitas runtime NOT RUN |
+| Historical baseline (N01) | HISTORICAL | snapshot N01 (`gpt-6.2-sol` / `openai-codex` + `tamsroute`) | N01 audit | Digantikan pada primary config oleh `9routers`; tetap dicatat sebagai referensi historis |
 | Fallback providers | VERIFIED ACTIVE | `hermes fallback list`: 1 entry (glm-5.2 tamsroute) | CHANGED vs P01 (was absent) |
 | Advanced Delegation plugin | VERIFIED ENABLED | plugins.enabled list | N06: ASPRI backend=profile_routes (supervisor route); lainnya=default; runtime NOT RUN (B-13) |
 | Auxiliary models per fungsi | VERIFIED | config.yaml auxiliary.* | All glm-5.3-flash/tamsroute; reasoning_effort=high |
