@@ -1,8 +1,8 @@
 # Native Configuration Plan — Roadmap N01–N09
 
-- **Status:** PLANNING ONLY — tidak ada eksekusi tanpa persetujuan Owner per fase
+- **Status:** PLANNING — N01-N02 selesai; N03 selesai; N04-N06 menunggu persetujuan
 - **Tanggal:** 2026-12-01
-- **Acuan:** MASTER-DESIGN v0.3, NATIVE-CAPABILITY-MATRIX
+- **Acuan:** MASTER-DESIGN v0.4, NATIVE-CAPABILITY-MATRIX
 - **Pivoted from:** IMPLEMENTATION-PLAN P04–P18 (superseded/deferred)
 
 ## Approval gate per fase

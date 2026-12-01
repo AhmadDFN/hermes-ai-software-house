@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## 2026-12-01 — N04 Skills & Native Project Management selesai
+
+- 4 custom skills dibuat (non-duplicative): ai-house-project-management, ai-house-cost-intelligence, ai-house-escalation-handoff, ai-house-quality-gate
+- Skills mapping: aspri/supervisor (4 skills), tester/reviewer (2), frontend/backend (1)
+- 44 bundled + 15 superpowers + 9 relevant existing skills per profile (reuse first, no duplication)
+- Native desktop_project tool verified (SOURCE): list/create/switch; projects.db per-profile (7x, 0 projects)
+- Session creation: LIMITED (no native programmatic create; implicit via chat)
+- RV20-RV25 tercatat (D37-D42): automatic project recognition, lifecycle manager, session organization, workspace separation, duplicate prevention, project-based Kanban
+- SOUL.md updated: aspri (project management + Main Office/Project Room), supervisor (project-scoped planning + shared pool), specialists (skill references)
+- Previous Tasks 10/12: R03+R04 completed; session-scoped todo limitation documented
+- docs/reports/N04-SKILLS-AND-PROJECT-MANAGEMENT.md
+- New blockers: B-15 (no native session create), B-16 (project-Kanban link), B-17 (MoA still enabled), B-18 (profile fallback), B-19 (credential inheritance), B-20 (Hostinger MCP)
+
+## 2026-12-01 — N03 Organization Policy & Role Refinement selesai
+
+- Master Design v0.4 ditulis: memadukan v0.2 konsep + v0.3 native-first + RV15-RV19 + N02 kondisi + batasan keamanan + roadmap N01-N09
+- Traceability matrix RV01-RV19: bedakan NATIVE / POLICY / DEFERRED / RUNTIME_VERIFICATION_NEEDED
+- 6 SOUL.md di-refine: aspri (Adaptive Cost Intelligence + autonomous decision), supervisor (task classification T0-T4 + adaptive entry tier), frontend/backend (structured handoff + escalation), tester (failure classification + false PASS prohibition), reviewer (risk-adaptive + independence)
+- Documentation drift fixed: AGENTS.md (hapus Deterministic Control Plane + Junior First -> Adaptive Entry Tier), PROJECT-STATE (hapus duplikat + update fase), PROGRESS (update status), DECISIONS (D29-D36 + RV15-RV19), BLOCKERS (B-03/B-05/B-06/B-13/B-14 diselaraskan), NEXT-STEPS (N03 selesai), CHANGELOG
+- Default profile dan config.yaml tidak berubah
+- Kandidat skills N04: aspri-cost-intelligence, adaptive-tier-selection, supervisor-task-planning, escalation-and-handoff, independent-quality-gate, provider-fallback-policy, project-knowledge-management, controlled-continuous-learning
+
+## 2026-12-01 — N02 Organization Profiles selesai
+
+- 6 profiles dibuat via `hermes profile create --no-credentials --no-alias`
+- aspri, supervisor, reviewer: gpt-6.2-sol / openai-codex
+- frontend, backend, tester: glm-5.3-flash / custom:tamsroute
+- SOUL.md per-role ditulis (ringkas, spesifik)
+- Delegation config: max_children=1, max_iterations=30, reasoning=medium
+- Kanban config: auto_decompose=false, auto_subscribe_on_create=false
+- Status: CONFIGURED — AUTH PENDING (no credentials copied)
+- Default profile tidak berubah (◆ default gpt-6.2-sol)
+- B-14 RESOLVED (profile creation via native CLI verified)
+
+## 2026-12-01 — N01 Native Configuration Audit selesai
+
+- Read-only audit konfigurasi Hermes aktual
+- docs/reports/N01-NATIVE-CONFIGURATION-AUDIT.md
+- Native Capability Matrix diperbarui
+- Temuan kunci: model default CHANGED ke gpt-6.2-sol (Codex OAuth); delegation glm-5.3-flash; advanced-delegation plugin ENABLED (backend=default); fallback 1 entry; MoA enabled; gateway running
+- 6 permanent profiles design (aspri, supervisor, frontend, backend, tester, reviewer)
+- N02 menunggu A1-lite
+
 ## 2026-12-01 — Architecture Pivot v0.3 (Native-First)
 
 - Owner memutuskan pivot: organisasi AI Software House DI DALAM Hermes Agent, bukan aplikasi baru

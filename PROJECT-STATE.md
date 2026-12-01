@@ -3,13 +3,17 @@
 | Field | Nilai |
 |-------|-------|
 | Project | Hermes AI Software House |
-| Fase | Architecture Pivot v0.3 (Native-First) — PLANNING ONLY |
-| Roadmap aktif | N01–N09 (lihat docs/NATIVE-CONFIGURATION-PLAN.md) |
-| Roadmap lama | P04–P18 SUPERSEDED; P01–P03 PARTIAL (historical) |
-| Work package aktif | — (menunggu persetujuan Owner untuk mulai N01) |
+| Fase | Architecture v0.4 (Native-First + Organization Policy) |
+| Roadmap aktif | N01-N09 (lihat docs/NATIVE-CONFIGURATION-PLAN.md) |
+| Roadmap lama | P04-P18 SUPERSEDED; P01-P03 PARTIAL (historical) |
+| Work package aktif | — (N04 selesai; N05-N06 menunggu persetujuan) |
 | Hermes baseline | v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 |
-| Default model | glm-5.2 |
-| Provider | custom (tamsroute) |
+| Default model | gpt-6.2-sol (via Codex OAuth) |
+| Provider primary | openai-codex |
+| Provider fallback | custom:tamsroute (glm-5.2) |
+| Profiles aktif | 7 total: default (active, gpt-6.2-sol) + 6 new (aspri, supervisor, frontend, backend, tester, reviewer) |
+| Custom skills | 4: ai-house-project-management, cost-intelligence, escalation-handoff, quality-gate |
+| Master Design | v0.4 (docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.4.md) — OWNER_APPROVED + RV20-RV25 (N04) |
 | Pilot repo | D:\dany-hermes-ai-house\pilot |
 | Pilot venv | .venv Python 3.12 stdlib-only |
 | Backup | C:\Users\ASUS\hermes-ai-house-backups\p02-20261201-120335\ (PRIVATE, terbatas) |
@@ -18,10 +22,8 @@
 | Status P02 | PARTIAL (historical) — DB snapshot/restore PASS, backup terbatas PRIVATE |
 | Status P03 | PARTIAL (historical) — mock tests diperbaiki; coverage 16 skenario dipetakan |
 | Status P04–P18 | SUPERSEDED oleh Architecture Pivot v0.3 |
-| Roadmap aktif | N01–N09 (Native-First) |
 | Independent review | docs/reports/PHASE-0-INDEPENDENT-REVIEW.md (CONDITIONAL GO — tetap relevan sebagai batasan) |
 | Remediation | docs/reports/PHASE-0-REMEDIATION-REPORT.md (historical) |
-| Master Design | v0.3 (docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md) — OWNER_APPROVED |
 
 ## Evidence (Phase 0 — PARTIAL)
 

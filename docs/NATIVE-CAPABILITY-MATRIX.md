@@ -17,7 +17,12 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | Web dashboard | VERIFIED | `hermes dashboard` port 9119 | CLI help + docs | Tabs: Config, API Keys, Skills, MCP, Models, Chat; profile switcher |
 | CLI | VERIFIED | `hermes` | `hermes --version` v0.23.5 | 44+ subcommand |
 | TUI | SOURCE | `--tui` flag | CLI help | Tidak dieksekusi |
-| Profile creation via dashboard GUI | UNKNOWN | dashboard profile switcher | docs: switcher muncul jika >1 profile | Kemampuan create via GUI belum diverifikasi — N01 |
+| Profile list | 7 profiles: default + aspri, supervisor, frontend, backend, tester, reviewer | VERIFIED (`hermes profile list`) |
+| Profile config.yaml per-profile | VERIFIED (6 profiles, model/provider set via `hermes -p <name> config set`) |
+| Profile SOUL.md per-role | VERIFIED (6 profiles, refined N03) |
+| Profile description per-role | VERIFIED (profile.yaml, `hermes profile describe`) |
+| Kanban config per-profile | VERIFIED (auto_decompose=false, auto_subscribe_on_create=false on 6 profiles) |
+| Delegation config per-profile | VERIFIED (max_children=1, max_iterations=30, reasoning=medium on 6 profiles) |
 
 ## 2. Profiles & Identity
 
@@ -89,10 +94,10 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | delegation.model / delegation.provider | SOURCE | config.yaml top-level | docs + tool | Route subagents ke model/provider berbeda |
 | delegation.max_concurrent_children | SOURCE | config.yaml | docs | Concurrency cap; set konservatif |
 | delegation.fallback_providers | SOURCE | config.yaml | docs | Per-delegation fallback chain |
-| Model routes (model_map) | PLUGIN | `delegation.backend: model_map` | advanced-delegation docs | Official plugin; agent picks named route per task |
-| Profile routes (profile_routes) | PLUGIN | `delegation.backend: profile_routes` | advanced-delegation docs | Subagent runs AS profile (model/cred/SOUL/skills/terminal) |
-| `/delegation` slash command | PLUGIN | advanced-delegation | docs | Save mode for session; --now apply |
-| `hermes delegation config` | PLUGIN | advanced-delegation CLI | docs | Create/edit/delete routes |
+| Model routes (model_map) | PLUGIN ENABLED / NOT CONFIGURED | `delegation.backend: model_map` | config: backend=default | Official plugin enabled; backend not set to model_map; runtime UNKNOWN (B-13) |
+| Profile routes (profile_routes) | PLUGIN ENABLED / NOT CONFIGURED | `delegation.backend: profile_routes` | config: backend=default | Same; not configured |
+| `/delegation` slash command | PLUGIN ENABLED | advanced-delegation | plugins list | Available; not executed |
+| `hermes delegation config` | VERIFIED | `hermes delegation config --show` | CLI output | "Delegation mode: Default" |
 | Desktop Commander | NONE (excluded) | — | Owner decision | Bukan dependency project |
 
 ## 8. Models & Providers
@@ -100,13 +105,12 @@ Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Deskt
 | Fitur | Status | Lokasi/Config | Bukti | Catatan |
 |---|---|---|---|---|
 | 38 provider adapters | VERIFIED | plugins/model-providers/ | filesystem | custom, openai-codex, zai, anthropic, google, openrouter, deepseek, dll. |
-| custom provider (tamsroute) active | VERIFIED | config.yaml provider=custom | config scan | Default model glm-5.2 |
-| Codex OAuth adapter | SOURCE | auth_codex.py + openai-codex plugin | filesystem | codex-runtime CLI VERIFIED; entitlement UNKNOWN |
-| codex_responses mode (main turn) | SOURCE | turn_api_call.py:107 | source | Via execution middleware wrapper |
-| codex_app_server runtime | SOURCE | conversation_loop.py:1594-1610 | source | Proses terpisah; bypasses execution middleware (C1) |
-| Fallback providers | VERIFIED CLI / LIMITED | `hermes fallback` + config | CLI help | CLI ada; NOT CONFIGURED (absent); no hard budget enforcement |
-| Credential pools | SOURCE | config absent | docs | Strategies: fill_first/round_robin/least_used/random |
-| Auxiliary models per fungsi | SOURCE | config_defaults.py auxiliary.* | source | kanban_decomposer, goal_judge, triage_specifier, curator, monitor, compression |
+| model.default | `gpt-6.2-sol` via Codex OAuth | VERIFIED | config.yaml + `hermes fallback list` | CHANGED vs P01 (was glm-5.2) |
+| custom provider (tamsroute) active | VERIFIED | config.yaml custom_providers | ~50 model asli (glm-5.3-flash, gpt-6-astra, deepseek-v4-pro, dll.) |
+| Codex OAuth adapter | VERIFIED ACTIVE | `hermes fallback list`: "Primary: gpt-6.2-sol (via openai-codex)" | Entitlement UNKNOWN |
+| Fallback providers | VERIFIED ACTIVE | `hermes fallback list`: 1 entry (glm-5.2 tamsroute) | CHANGED vs P01 (was absent) |
+| Advanced Delegation plugin | VERIFIED ENABLED | plugins.enabled list | Backend=default; model_map/profile_routes not configured; runtime UNKNOWN (B-13) |
+| Auxiliary models per fungsi | VERIFIED | config.yaml auxiliary.* | All glm-5.3-flash/tamsroute; reasoning_effort=high |
 | MoA (Mixture of Agents) | VERIFIED CLI | `hermes moa` | CLI help | Provider/model slots; tidak dieksekusi |
 | model_cost_guard | LIMITED | hermes_cli/model_cost_guard.py | source | Warning only; bukan hard cap (H1) |
 | `hermes model` (interactive picker) | VERIFIED CLI | `hermes model` | CLI help | --refresh; OAuth flows |

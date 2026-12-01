@@ -47,3 +47,30 @@ Keputusan arsitektur dan operasional. Status lifecycle: PROPOSED → OWNER_APPRO
 | D26 | Roadmap baru N01–N09 (Native Configuration Audit → Optional Cloud Migration) | OWNER_APPROVED | Lihat docs/NATIVE-CONFIGURATION-PLAN.md |
 | D27 | P01–P03 tetap PARTIAL (tidak PASS menyeluruh); remediation dokumentasi selesai | OWNER_APPROVED | Per independent review |
 | D28 | SOUL.md/profile/prompt BUKAN security isolation; supervised-only sampai isolasi memadai | OWNER_APPROVED | C1/H1/H3/H4 dari independent review tetap berlaku |
+
+## N03 — Organization Policy & Role Refinement (2026-12-01, v0.4)
+
+| ID | Keputusan | Status | Alasan |
+|----|-----------|--------|--------|
+| D29 | Master Design v0.4 sebagai penyempurnaan kebijakan organisasi | OWNER_APPROVED | N03: memadukan v0.2 konsep + v0.3 native-first + RV15-RV19 + N02 kondisi |
+| D30 | RV15 Adaptive Entry Tier: pilih tier berdasarkan kompleksitas/biaya total, bukan paksa Junior | OWNER_APPROVED | Owner N03 |
+| D31 | RV16 ASPRI Autonomous Decision Authority: keputusan rutin dalam scope/anggaran/risiko rendah | OWNER_APPROVED | Owner N03 |
+| D32 | RV17 Lowest Total Cost of Successful Completion: bukan hanya harga per token | OWNER_APPROVED | Owner N03 |
+| D33 | RV18 Adaptive Cost Intelligence: evidence-based model selection; UNKNOWN jika data belum ada | OWNER_APPROVED | Owner N03 |
+| D34 | RV19 Risk-Based Owner Approval: Owner hanya untuk risiko tinggi/material/produksi/irreversible | OWNER_APPROVED | Owner N03 |
+| D35 | D05-D07: auto_decompose=false + auto_subscribe=false VERIFIED pada 6 profile baru (N02); max_in_progress belum diset | PARTIAL | N02 config set verified; max_in_progress = N06 |
+| D36 | B-14: CLI profile creation VERIFIED; GUI profile creation masih UNKNOWN | PARTIAL | N02 CLI verified; dashboard not tested |
+
+## N04 — Skills & Native Project Management (2026-12-01)
+
+| ID | Keputusan | Status | Alasan |
+|----|-----------|--------|--------|
+| D37 | RV20 Automatic Project Recognition | OWNER_APPROVED | Owner N04: ASPRI recognizes projects from conversation |
+| D38 | RV21 ASPRI as Project Lifecycle Manager | OWNER_APPROVED | Owner N04: ASPRI manages project creation/reuse/context |
+| D39 | RV22 Project-Based Session Organization | OWNER_APPROVED | Owner N04: hybrid Main Office + Project Room |
+| D40 | RV23 Project Workspace & Context Separation | OWNER_APPROVED | Owner N04: separate context per project |
+| D41 | RV24 Project Reuse & Duplicate Prevention | OWNER_APPROVED | Owner N04: check existing before create |
+| D42 | RV25 Project-Based Kanban Board | OWNER_APPROVED | Owner N04: target N06 |
+| D43 | 4 custom skills created (project-management, cost-intelligence, escalation-handoff, quality-gate) | CONFIGURED | N04: minimum non-duplicative skills |
+| D44 | Native desktop_project tool verified (SOURCE) | SOURCE | N04: project_tools.py inspected |
+| D45 | No native programmatic session creation (LIMITED) | LIMITED | N04: sessions implicit via chat; rename for labeling |

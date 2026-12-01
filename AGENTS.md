@@ -1,10 +1,12 @@
 # Hermes AI Software House — aturan kerja
 
-Tujuan: menghasilkan software terverifikasi dengan biaya terkendali. Owner → ASPRI → Dynamic Supervisor Pool → Deterministic Control Plane → Dynamic Specialist Pool (frontend, backend, tester, independent reviewer, dokumentasi/knowledge).
+Tujuan: menghasilkan software terverifikasi dengan biaya terkendali. Owner -> ASPRI (Adaptive Decision Maker) -> Supervisor (Technical Coordinator) -> Hermes Native Kanban -> Specialist Agents (frontend, backend, tester, reviewer). Documentation/Knowledge via on-demand skill/subagent.
 
-Mulai di root: baca PROJECT-STATE.md, BLOCKERS.md, NEXT-STEPS.md, laporan review terbaru dan docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md + docs/NATIVE-CONFIGURATION-PLAN.md (roadmap N01–N09). Sumber desain historis: docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.2.md, docs/ENVIRONMENT-AUDIT.md, docs/GAP-ANALYSIS.md. Roadmap lama P04–P18 SUPERSEDED. Jika bukti berbeda dari desain, catat versi, sumber dan dampaknya; minta keputusan Owner. Jangan menganggap status laporan lama sebagai approval.
+Mulai di root: baca PROJECT-STATE.md, BLOCKERS.md, NEXT-STEPS.md, dan docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.4.md (source of truth). Roadmap: docs/NATIVE-CONFIGURATION-PLAN.md (N01-N09). Sumber historis: v0.2, v0.3, ENVIRONMENT-AUDIT, GAP-ANALYSIS. Roadmap P04-P18 SUPERSEDED.
 
-Utamakan program deterministik lalu fitur publik native Hermes. Satu dispatcher per board, satu pemilik retry, satu jalur review independen. Junior First; GLM First bila kompeten dan ekonomis. Bedakan gangguan provider dari kegagalan kemampuan. Pisahkan model, tier, route, credential, billing dan quota scope. Fallback/failback hanya ke route yang diizinkan; reservasi kuota dan anggaran sebelum kirim. Jangan membeli kredit, upgrade, atau mengaktifkan fallback berbayar otomatis di luar anggaran.
+Utamakan program deterministik lalu fitur native Hermes. Satu dispatcher per board, satu jalur review independen. Adaptive Entry Tier (RV15): pilih tier berdasarkan kompleksitas/biaya total, bukan paksa Junior. GLM First jika kompeten dan ekonomis. Lowest Total Cost of Successful Completion (RV17). Bedakan gangguan provider dari kegagalan kemampuan. Pisahkan model, tier, route, credential, billing, quota scope. Fallback/failback hanya ke route diizinkan. Jangan beli kredit/upgrade/fallback berbayar otomatis di luar anggaran.
+
+ASPRI berwenang keputusan rutin (RV16). Owner approval untuk risiko tinggi/material/produksi/irreversible (RV19). SOUL.md/profile/prompt BUKAN security isolation (D28). Supervised-only sampai isolasi memadai.
 
 A0 desain; A1 perubahan host/pilot terbatas; A2 onboarding credential; A3 paid smoke; A4 pilot; A5 perluasan; A6 production. Izin satu gate bukan izin gate lain. Kerjakan hanya paket yang diotorisasi setelah dependensi dan kriteria masuk diperiksa. Laporkan blocker dan berhenti; jangan mulai P04 dari instruksi review ini.
 
