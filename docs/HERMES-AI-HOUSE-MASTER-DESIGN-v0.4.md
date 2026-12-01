@@ -49,9 +49,10 @@ Custom gateway, control plane, ledger, dashboard, sandbox = DEFERRED. Kontrol bi
 | Quality Assurance Engineer | Kirana | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
 | Independent Reviewer | Dimas | reviewer | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
 
-Nama tampilan bersifat presentasional; ID profile teknis dipertahankan agar referensi, session, routing, credential scope, project, dan history tetap utuh. Nama dan gender adalah persona AI, bukan klaim sebagai manusia.
 | Documentation | on-demand subagent/skill | — | — | — | — |
 | Knowledge Manager | on-demand skill/aux | — | — | — | — |
+
+Nama tampilan bersifat presentasional; ID profile teknis dipertahankan agar referensi, session, routing, credential scope, project, dan history tetap utuh. Nama dan gender adalah persona AI, bukan klaim sebagai manusia.
 
 Junior/Senior/Professional = competency tier (model override via `kanban set-model`), bukan profile terpisah.
 

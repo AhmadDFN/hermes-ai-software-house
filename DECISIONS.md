@@ -81,4 +81,5 @@ Keputusan arsitektur dan operasional. Status lifecycle: PROPOSED → OWNER_APPRO
 | D50 | N07-A: Board ai-house-pilot diarsipkan (0 tasks, recoverable) | CONFIGURED | Dispatcher tidak menyapu board archived; board DB intact di _archived/ |
 | D51 | N07-A: profile_routes BLOCKED; delegation dihapus dari ASPRI CLI allowlist | BLOCKED | Route configured tetapi tidak dapat dipanggil dari sesi ASPRI baru sampai toolset subset terverifikasi |
 | D52 | N07-A: fallback_providers=[] + auxiliary.free_only=true per profile | OFFLINE_VERIFIED | Mencegah fallback inherited dan OpenRouter paid lane untuk auxiliary |
-| D53 | N07-A: Fixture PPDBM-SYN dan MOODLE-SYN siap (4/4 test PASS) | OFFLINE_VERIFIED | Deterministic tests lulus; no production data
+| D53 | N07-A: Fixture PPDBM-SYN dan MOODLE-SYN siap (4/4 test PASS) | OFFLINE_VERIFIED | Deterministic tests lulus; no production data |
+| D54 | Identitas publik enam agent: Alfina, Raka, Naya, Arga, Kirana, Dimas; pertahankan ID teknis | CONFIGURED; OFFLINE_VERIFIED terbatas | `profile.yaml` display_name/description + SOUL.md di enam profile; `hermes profile list` menampilkan nama publik. ID, routing, session, memory, skill, dan config tidak diubah oleh rename. Sidebar Desktop dan konsistensi seluruh referensi belum diverifikasi; AGENTS.md write terblokir native approval timeout.

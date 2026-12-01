@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Housekeeping identitas agent — 2026-12-02
+
+Enam profile memakai display name native Hermes dan identitas SOUL Bahasa Indonesia: Alfina (aspri), Raka (supervisor), Naya (frontend), Arga (backend), Kirana (tester), Dimas (reviewer). ID teknis sengaja dipertahankan; tidak ada rename directory, profile baru, penghapusan, atau perubahan model/provider/routing/guard/board/session/memory/skills. Snapshot privat 12 file: `C:\\Users\\ASUS\\AppData\\Local\\hermes\\backups\\agent-identity-20261202` (manifest SHA-256 `0cd8bd9e8bf89b441ae4e7809a4ef3e4537adc2d12d69c96ae92ea86416031f3`). `hermes profile list` memverifikasi tampilan nama di CLI; sidebar Desktop belum diperiksa. AGENTS.md tidak diubah: approval prompt timeout, bukan consent.
+
 ## N07-A — Pilot Preflight & Access Readiness
 
 Tool allowlist per profile via platform_toolsets.cli + no_mcp. Hostinger MCP disabled per-profile (enabled=false). fallback_providers=[] dan auxiliary.free_only=true pada keenam profile. Board ai-house-pilot diarsipkan (0 tasks, recoverable). Delegation dihapus dari ASPRI CLI allowlist; profile_routes configured tapi BLOCKED. Skill escalation-handoff diperbarui dengan instruksi toolset eksplisit. Fixture PPDBM-SYN dan MOODLE-SYN dibuat (4/4 test PASS). Snapshot: backups/N07-A-before-20261201-195443.zip.
