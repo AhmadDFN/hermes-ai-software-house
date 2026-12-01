@@ -14,13 +14,13 @@
 | B-10 | AGENTS.md write diblokir approval prompt timeout | Tinggi | 2026-12-01 | RESOLVED | AGENTS.md berhasil ditulis pada sesi review |
 | B-11 | Sandbox isolation (WSL2/Docker) belum tersedia | Menengah | 2026-12-01 | DEFERRED | Pivot v0.3: supervised-only sampai isolasi tersedia; P04 sandbox proposal sebagai referensi |
 | B-12 | BudgetLedger hard cap tidak ditegakkan native | Tinggi | 2026-12-01 | DEFERRED | Pivot v0.3: manual oversight + provider limits; custom ledger deferred |
-| B-13 | ASPRI backend=profile_routes CONFIGURED; delegation toolset dihapus dari ASPRI CLI allowlist N07-A; runtime activation BLOCKED sampai explicit toolset subset terverifikasi | Menengah | 2026-12-01 | BLOCKED | N07-A: route configured but unusable from new ASPRI CLI sessions |
+| B-13 | ASPRI profile_routes tersimpan; plugin pada sesi ASPRI dan delegasi runtime belum terverifikasi | Menengah | 2026-12-01 | BLOCKED | N07-B: guard `agent.disabled_toolsets: [delegation]` pada ASPRI; sesi lama belum diperiksa |
 | B-14 | CLI profile creation VERIFIED (N02); GUI profile creation masih UNKNOWN | Rendah | 2026-12-01 | PARTIAL | Dashboard GUI test di N04/N05 |
 | B-15 | Create/resume native ada; belum terbukti chat ASPRI dapat membuka Project Room sendiri | Menengah | 2026-12-01 | LIMITED | N05 SOURCE: Desktop RPC dan Sessions API berbeda; uji asosiasi cwd dan Main Office saat N07 |
 | B-16 | Board ai-house-pilot diarsipkan N07-A; project-board link belum dikonfigurasi; interface ada di kanban_tools.py:134 | Menengah | 2026-12-01 | NOT RUN | N07-A: board archived (0 tasks); link target N07-B |
-| B-21 | Tool allowlist enforcement untuk delegation child | Menengah | 2026-12-01 | PARTIAL | N07-A: platform_toolsets.cli eksplisit + no_mcp per profile; MCP disabled per-profile; delegation dihapus dari ASPRI CLI; tetapi profile_routes child menggunakan target profile config sendiri, bukan parent allowlist |
+| B-21 | Tool allowlist enforcement untuk delegation child | Menengah | 2026-12-01 | BLOCKED | N07-B: subset parent `todo` diverifikasi dengan harness offline; roster child hidup dan batas akses produksi belum terbukti |
 | B-22 | Protected completion enforcement | Menengah | 2026-12-01 | LIMITED | N06: review_dispatch=false (downstream QA card); binding hak penutupan masih policy |
-| B-23 | Dispatcher ownership: gateway launch profile tidak teridentifikasi; dispatcher menyapu semua board non-archived | Menengah | 2026-12-01 | PARTIAL | N07-A: board pilot diarsipkan agar tidak ikut dispatch; launch profile config tidak diubah |
+| B-23 | Dispatcher ownership: gateway launch profile tidak teridentifikasi; dispatcher menyapu semua board non-archived | Menengah | 2026-12-01 | OPEN | N07-B: board tetap archived; 0 task, 0 run. Tidak diuji dengan worker |
 | B-17 | MoA disabled pada enam profile organisasi (N06); default profile masih MoA enabled | Rendah | 2026-12-01 | PARTIAL | N06: moa.enabled=false per-profile; default tidak diubah; auxiliary reasoning N08 |
 | B-18 | Profile-specific fallback not verified | Menengah | 2026-12-01 | OPEN | N05/N07 |
 | B-19 | Credential inheritance between profiles not tested | Menengah | 2026-12-01 | OPEN | N05/N07 |

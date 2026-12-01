@@ -40,16 +40,18 @@ Custom gateway, control plane, ledger, dashboard, sandbox = DEFERRED. Kontrol bi
 
 ## 4. Struktur Organisasi (N02 — CONFIGURED)
 
-| Role | Profile | Model default | Provider | Status |
-|---|---|---|---|---|
-| ASPRI | aspri | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
-| Supervisor | supervisor | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
-| Frontend | frontend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Backend | backend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Tester | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Reviewer | reviewer | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
-| Documentation | on-demand subagent/skill | — | — | — |
-| Knowledge Manager | on-demand skill/aux | — | — | — |
+| Role | Nama tampilan | ID profile | Model default | Provider | Status |
+|---|---|---|---|---|---|
+| Executive Personal Assistant | Alfina | aspri | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
+| Technical Supervisor | Raka | supervisor | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
+| Frontend Engineer | Naya | frontend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
+| Backend Engineer | Arga | backend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
+| Quality Assurance Engineer | Kirana | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
+| Independent Reviewer | Dimas | reviewer | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
+
+Nama tampilan bersifat presentasional; ID profile teknis dipertahankan agar referensi, session, routing, credential scope, project, dan history tetap utuh. Nama dan gender adalah persona AI, bukan klaim sebagai manusia.
+| Documentation | on-demand subagent/skill | — | — | — | — |
+| Knowledge Manager | on-demand skill/aux | — | — | — | — |
 
 Junior/Senior/Professional = competency tier (model override via `kanban set-model`), bukan profile terpisah.
 

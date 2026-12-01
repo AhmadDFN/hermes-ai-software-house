@@ -15,7 +15,7 @@
 | N04 | A1-lite: persetujuan membuat skill | YA (skills dir profile) | Tidak |
 | N05 | Evaluasi read-only + draft + koreksi dokumen/skill | Hanya koreksi terbatas skill organisasi; tanpa install/aktivasi | Tidak |
 | N06 | A1-lite: config keenam profile + board pilot kosong | Config per-profile via CLI; board ai-house-pilot; runtime NOT RUN | Tidak |
-| N07 | Owner supervision + A2/A3 provider | YA (profile aktif + kanban dispatch) | Tidak (supervised) |
+| N07 | Izin Owner per langkah; A2/A3 sesuai operasi provider | Bertahap; dispatch hanya setelah gate Kanban | Tidak (supervised) |
 | N08 | Tidak (read + reports) | Tidak | Tidak |
 | N09 | Persetujuan terpisah (masa depan) | YA | YA (VPS/cloud) |
 
@@ -206,11 +206,18 @@
 
 ## N07 — Controlled Pilot Project
 
-**Tujuan:** Eksekusi satu pilot project sintetis kecil (notes app) dengan supervision Owner. Test workflow end-to-end.
+**Tujuan:** Validasi bertahap dalam N07 dengan fixture sintetis dan supervisi Owner; end-to-end hanya setelah langkah sebelumnya memenuhi gate masing-masing.
 
-**Fitur native:** Kanban dispatch, profiles, delegation, review, completion contract.
+1. **Standalone ASPRI:** Sesi Desktop baru, percakapan sintetis, identitas/mode/biaya/pengenalan proyek/STOP-handoff; tanpa aksi proyek atau delegasi. Verifikasi roster minimum dan batas route sebelum kirim. Saat ini NO-GO.
+2. **Native Project Management:** Uji pengenalan, reuse, pemisahan Main Office dan Project Room; jangan dispatch.
+3. **Supervisor Consultation:** Konsultasi sementara sesudah pembatasan parent/child dan route dibuktikan serta guard boleh dibuka secara terpisah.
+4. **Specialist Execution:** Satu specialist dalam workspace sintetis, task/revisi/tier terukur; belum menjalankan worker Kanban.
+5. **Native Kanban dan Independent Quality Gate:** Pastikan pemilik dispatcher, kontrak penyelesaian dan reviewer independen sebelum board/worker diaktifkan dengan izin.
+6. **Full Organization Workflow:** Uji end-to-end setelah langkah 1–5 lulus; satu jalur persisten, tanpa eksekusi ganda.
 
-**Prasyarat:** N02–N06 selesai dan disetujui; A2/A3 untuk provider (jika request berbayar diperlukan). Jika tidak ada provider berbayar: batasi pada mock/dry-run.
+T01–T19 tetap target coverage di `reports/N05-ADVANCED-DELEGATION-EVALUATION.md`, bukan satu batch wajib. Rencana validasi minimum historis N06 bukan izin menjalankan beberapa skenario sekaligus.
+
+**Prasyarat:** N02–N06 selesai dan disetujui; gate Owner per langkah. Untuk provider, konfirmasi entitlement/quota dan izin A2/A3 sesuai operasi; tanpa izin provider gunakan mock/dry-run. Worker dan unarchive memerlukan izin terpisah.
 
 **Acceptance criteria:**
 - AC-N07-1: Satu task end-to-end: create → dispatch → developer → QA → reviewer → complete

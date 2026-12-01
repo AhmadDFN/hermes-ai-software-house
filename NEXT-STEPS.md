@@ -2,7 +2,7 @@
 
 ## Roadmap native N01–N09 — Master Design v0.4
 
-N01–N06 selesai. N07-A preflight selesai: tool allowlist per profile, MCP disabled, board pilot diarsipkan, fixture sintetis siap. profile_routes BLOCKED sampai explicit toolset subset terverifikasi. N07-B runtime smoke menunggu Owner menetapkan batas biaya.
+N07-B Targeted Recovery: standalone ASPRI NO-GO/NOT RUN. Guard delegation dan board archived dipertahankan. Lihat bagian Targeted Recovery di `docs/reports/N07-B-MINIMUM-RUNTIME-VALIDATION.md`.
 
 ### N01 — Native Configuration Audit (SELESAI — 2026-12-01)
 
@@ -44,8 +44,9 @@ Temuan kunci N01:
 - Tinjau docs/reports/N05-ADVANCED-DELEGATION-EVALUATION.md dan draft enam profile. Aktivasi memerlukan persetujuan terpisah.
 - N06: SELESAI — config keenam profile, board ai-house-pilot, delegation profile_routes ASPRI, MoA off, MCP disabled, kanban pilot
 
-### N07 (butuh Owner supervision + A2/A3)
-- Controlled pilot project (synthetic, supervised)
+### N07 — Standalone ASPRI (langkah 1 dari 6, NO-GO)
+- Buktikan roster minimum sesi Desktop baru dan batas route utama/auxiliary/fallback/retry secara offline. Setelah itu minta izin sesi/smoke terpisah, konfirmasi kuota Codex, extra usage off, dan supervisi Owner.
+- Jangan membuka guard, board, atau Main Office. Verifikasi child dan dispatcher ditunda ke langkah terkait; blocker tetap terbuka. Penguatan `AGENTS.md` menunggu approval native; penyebab drift config default tetap UNKNOWN.
 
 ### N08 (read + reports)
 - Evaluation & optimization
@@ -55,12 +56,12 @@ Temuan kunci N01:
 
 ## Keputusan terbuka untuk Owner
 
-1. Otorisasi N06 terpisah; jangan mulai dispatcher.
+1. Owner menilai temuan lokal bahwa N07-A ikut commit/push di luar otorisasi yang tercatat; jangan ubah history atau hubungi remote tanpa izin baru.
 2. A2/A3: identifikasi paket token Owner + kontrak tamsroute
 3. D12: pin superpowers revision
 4. D22: putuskan aktivasi backend pilot setelah pembatasan akses terbukti; bukan instalasi plugin.
 5. D23: GitHub integration (future)
-6. Tetapkan batas biaya, quota bersama, allowlist tool dan route sebelum N07.
+6. Konfirmasi batas Codex subscription-only setelah kontrol teknis N07-B terbukti; tamsroute tidak termasuk smoke ini.
 
 ## Housekeeping
 

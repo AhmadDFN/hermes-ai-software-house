@@ -6,11 +6,11 @@
 | Fase | Architecture v0.4 (Native-First + Organization Policy) |
 | Roadmap aktif | N01-N09 (lihat docs/NATIVE-CONFIGURATION-PLAN.md) |
 | Roadmap lama | P04-P18 SUPERSEDED; P01-P03 PARTIAL (historical) |
-| Work package aktif | — (N07-A preflight selesai; profile_routes BLOCKED; board pilot diarsipkan; smoke N07-B menunggu Owner) |
+| Work package aktif | — (N07-B Targeted Recovery: standalone ASPRI NO-GO/NOT RUN; roster Desktop dan batas transport belum terbukti; board pilot tetap archived) |
 | Hermes baseline | v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 |
 | Default model | gpt-6.2-sol (via Codex OAuth) |
 | Provider primary | openai-codex |
-| Provider fallback | custom:tamsroute (glm-5.2) |
+| Provider fallback | Default terpisah; enam organization profiles: list primary `[]` tersimpan, route runtime belum diverifikasi |
 | Profiles aktif | 7 total: default (active, gpt-6.2-sol) + 6 new (aspri, supervisor, frontend, backend, tester, reviewer) |
 | Custom skills | 4: ai-house-project-management, cost-intelligence, escalation-handoff, quality-gate |
 | Master Design | v0.4 (docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.4.md) — OWNER_APPROVED + RV20-RV25 (N04) |
