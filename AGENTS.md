@@ -1,6 +1,6 @@
 # Hermes AI Software House — aturan kerja
 
-Tujuan: menghasilkan software terverifikasi dengan biaya terkendali. Owner -> Alfina (ID internal: aspri; Executive Personal Assistant) -> Raka (supervisor) -> Hermes Native Kanban -> Naya (frontend), Arga (backend), Kirana (tester), Dimas (independent reviewer). Documentation/Knowledge via on-demand skill/subagent. Nama adalah persona AI, bukan klaim manusia.
+Tujuan: menghasilkan software terverifikasi dengan biaya terkendali. Owner -> Alfina (ID internal: `aspri`; Executive Personal Assistant) -> Raka (supervisor) -> Hermes Native Kanban -> Naya (frontend), Arga (backend), Aulia (tester), Dimas (independent reviewer). Documentation/Knowledge via on-demand skill/subagent. Nama adalah persona AI, bukan klaim manusia.
 
 Mulai di root: baca PROJECT-STATE.md, BLOCKERS.md, NEXT-STEPS.md, dan docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.4.md (source of truth). Roadmap: docs/NATIVE-CONFIGURATION-PLAN.md (N01-N09). Sumber historis: v0.2, v0.3, ENVIRONMENT-AUDIT, GAP-ANALYSIS. Roadmap P04-P18 SUPERSEDED.
 

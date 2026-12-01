@@ -46,7 +46,7 @@ Custom gateway, control plane, ledger, dashboard, sandbox = DEFERRED. Kontrol bi
 | Technical Supervisor | Raka | supervisor | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
 | Frontend Engineer | Naya | frontend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
 | Backend Engineer | Arga | backend | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
-| Quality Assurance Engineer | Kirana | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
+| Quality Assurance Engineer | Aulia | tester | glm-5.3-flash | custom:tamsroute | CONFIGURED — AUTH PENDING |
 | Independent Reviewer | Dimas | reviewer | gpt-6.2-sol | openai-codex | CONFIGURED — AUTH PENDING |
 
 | Documentation | on-demand subagent/skill | — | — | — | — |
