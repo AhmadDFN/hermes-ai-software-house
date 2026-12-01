@@ -1,0 +1,41 @@
+{
+ "scenarios": [
+  {
+   "name": "cap_1.00_reserve_0.15",
+   "reserved": true,
+   "expected": true,
+   "status": "MATCH"
+  },
+  {
+   "name": "settlement_1.20_exceeds_cap_1.00",
+   "settled_amount": 1.2,
+   "cap": 1.0,
+   "status": "KNOWN_LIMITATION",
+   "note": "Settlement > cap diterima; reservasi bukan hard cap; actual usage mencatat biaya aktual"
+  },
+  {
+   "name": "duplicate_reservation",
+   "reserved": false,
+   "status": "ACCEPTED_BUG",
+   "note": "PRIMARY KEY violated but exception uncaught in reserve()"
+  },
+  {
+   "name": "unknown_request_id_settle",
+   "status": "SILENTLY_IGNORED",
+   "note": "settle() returns None for unknown ID; no error raised"
+  },
+  {
+   "name": "duplicate_settlement_different_amount",
+   "spent_rows": [],
+   "reservation_status": null,
+   "status": "KNOWN_LIMITATION",
+   "note": "Second settle silently ignored; amount difference not validated"
+  },
+  {
+   "name": "database_locked",
+   "status": "OperationalError",
+   "error": "database is locked",
+   "note": "Lock detected but not handled gracefully"
+  }
+ ]
+}

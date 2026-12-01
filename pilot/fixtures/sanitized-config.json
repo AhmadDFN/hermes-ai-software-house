@@ -1,0 +1,33 @@
+{
+  "_comment": "Synthetic sanitized Hermes config fixture untuk test harness. Tidak ada credential, tidak ada data asli.",
+  "config_version": 54,
+  "model": "mock-cheap/main",
+  "provider": "custom",
+  "backend": "local",
+  "kanban": {
+    "review_dispatch": true,
+    "auto_decompose": false,
+    "auto_subscribe_on_create": false,
+    "max_in_progress": 2,
+    "dispatch_in_gateway": true,
+    "dispatch_interval_seconds": 60,
+    "failure_limit": 2
+  },
+  "fallback_providers_active": [],
+  "approvals": {
+    "mode": "smart",
+    "mcp_reload_confirm": false,
+    "cron_mode": "deny",
+    "single_query_mode": "deny",
+    "unattended_mode": "deny"
+  },
+  "tool_loop_guardrails": {
+    "warnings_enabled": true,
+    "hard_stop_enabled": false,
+    "non_interactive_hard_stop_enabled": true,
+    "hard_stop_after": {"exact_failure": 5, "same_tool_failure": 8, "idempotent_no_progress": 5}
+  },
+  "compression": {"enabled": true, "threshold": 0.50, "max_attempts": 3},
+  "max_concurrent_sessions": null,
+  "max_turns": 150
+}

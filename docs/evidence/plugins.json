@@ -1,0 +1,78 @@
+{
+  "manifest_version": "1.0",
+  "work_package": "P01",
+  "collected_at": "2026-12-01",
+  "plugins_dir": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\plugins",
+
+  "plugins": [
+    {
+      "name": "rtk-rewrite",
+      "version": "1.0.1",
+      "status": "OBSERVED",
+      "origin": "https://github.com/kerrz2020/hermes-rtk-rewrite",
+      "tier": "community (non-official)",
+      "license": "Apache-2.0",
+      "author": "kerrz2020",
+      "sha_pinned": "4c5f8a5abdfd7980cba5ef02df86b8efe52c00d6",
+      "installed_at": "2026-11-29T08:53:31Z",
+      "pinned": true,
+      "hooks": ["pre_tool_call"],
+      "hook_behavior": {
+        "function": "Rewrites Hermes terminal tool calls through RTK (rtk-ai/rtk Rust binary) before execution so model context sees compressed output",
+        "failure_mode": "FAILS OPEN",
+        "note": "Tanpa binary rtk: plugin no-op, fail open, warn once. BUKAN security boundary."
+      },
+      "trust_assessment": {
+        "rating": "ACCEPTABLE_WITH_NOTES",
+        "positives": ["Pinned SHA", "Pre-commit config dengan detect-private-key", "Gitleaks CI workflow", "Security policy + private vulnerability reporting", "Kode hook kecil dan transparan (bridge saja)"],
+        "risks": ["Community tier, bukan official", "Menjalankan external binary `rtk` (rtk-ai/rtk v0.49.0 pinned) yang harus di-audit terpisah bila digunakan", "pre_tool_call memodifikasi command sebelum eksekusi - bisa mengubah semantik command"],
+        "pilot_recommendation": "Boleh dipertahankan karena fails open dan pinned, tapi rewrite behavior harus diuji di P03 sebelum digunakan pada worker pilot."
+      }
+    },
+    {
+      "name": "superpowers",
+      "version": "7.0.2",
+      "status": "OBSERVED",
+      "origin": "https://github.com/obra/superpowers.git",
+      "tier": "community (widely used; author: obra)",
+      "license": "not verified in this pass",
+      "author": "obra",
+      "sha_current": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "pinned": false,
+      "hooks": ["pre_llm_call"],
+      "hook_behavior": {
+        "function": "Bootstrap superpowers workflow (skill discipline) via pre_llm_call hook",
+        "failure_mode": "UNKNOWN",
+        "note": "Failure mode pre_llm_call belum diuji; masuk P03 spike."
+      },
+      "trust_assessment": {
+        "rating": "ACCEPTABLE_WITH_NOTES",
+        "positives": ["Repo publik aktif, banyak harness adapters", "Skill workflow selaras dengan kebutuhan SDLC project ini (brainstorming, TDD, verification-before-completion, dll.)"],
+        "risks": ["TIDAK PINNED - bisa berubah saat update (drift risk)", "pre_llm_call hook berjalan pada setiap LLM call - failure mode perlu diverifikasi", "Perlu dicek apakah hook menambah token overhead per call"],
+        "pilot_recommendation": "Pin revision sebelum pilot (memerlukan persetujuan karena mengubah plugin state). Sampai dipin: catat SHA saat ini sebagai baseline."
+      }
+    }
+  ],
+
+  "desktop_plugins_dir": {
+    "path": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\desktop-plugins",
+    "contents": ["rtk-rewrite"],
+    "note": "rtk-rewrite juga terpasang sebagai desktop plugin",
+    "status": "OBSERVED"
+  },
+
+  "install_metadata": {
+    "path": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\plugins\\.install-metadata.json",
+    "content_summary": {
+      "rtk-rewrite": {"pinned": true, "revision": "4c5f8a5abdfd7980cba5ef02df86b8efe52c00d6", "tier": "community"},
+      "superpowers": {"pinned": false, "revision": "22f0b463e7a5e579904dd6211a520321035526f7"}
+    },
+    "status": "OBSERVED"
+  },
+
+  "skills_inventory": {
+    "total_skill_md_files_in_hermes_home": 86,
+    "note": "Termasuk built-in + plugin skills. Superpowers menyumbang subset. Daftar lengkap tidak dimuat ke context (token optimization); hitungan via find.",
+    "status": "OBSERVED"
+  }
+}

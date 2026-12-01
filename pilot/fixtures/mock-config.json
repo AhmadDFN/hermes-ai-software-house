@@ -1,0 +1,39 @@
+{
+  "_comment": "Synthetic fixture untuk mock contract test P03. Semua nilai fiktif, tanpa data pribadi/production.",
+  "mock_providers": [
+    {"name": "mock-cheap", "base_url": "http://127.0.0.1:18081/v1", "api_key_env": "MOCK_KEY_CHEAP", "tier": "junior", "capabilities": ["chat", "stream"], "price_usd_per_mtok": {"input": 0.05, "output": 0.2}},
+    {"name": "mock-mid", "base_url": "http://127.0.0.1:18082/v1", "api_key_env": "MOCK_KEY_MID", "tier": "senior", "capabilities": ["chat", "stream", "tools"], "price_usd_per_mtok": {"input": 0.5, "output": 1.5}},
+    {"name": "mock-premium", "base_url": "http://127.0.0.1:18083/v1", "api_key_env": "MOCK_KEY_PREMIUM", "tier": "professional", "capabilities": ["chat", "stream", "tools", "json_schema"], "price_usd_per_mtok": {"input": 3.0, "output": 15.0}},
+    {"name": "mock-failover", "base_url": "http://127.0.0.1:18084/v1", "api_key_env": "MOCK_KEY_FAILOVER", "tier": "senior", "capabilities": ["chat", "stream", "tools"], "price_usd_per_mtok": {"input": 0.5, "output": 1.5}}
+  ],
+  "mock_profiles": [
+    {"profile": "aspri", "tier": "professional", "model": "mock-premium/main"},
+    {"profile": "supervisor", "tier": "professional", "model": "mock-premium/main"},
+    {"profile": "frontend-junior", "tier": "junior", "model": "mock-cheap/main"},
+    {"profile": "backend-junior", "tier": "junior", "model": "mock-cheap/main"},
+    {"profile": "tester", "tier": "senior", "model": "mock-mid/main"},
+    {"profile": "reviewer", "tier": "professional", "model": "mock-premium/main", "note": "independent; tidak pernah sama dengan developer pada task yang sama"},
+    {"profile": "documentation", "tier": "junior", "model": "mock-cheap/main"}
+  ],
+  "budget_policy_fixture": {
+    "currency": "USD",
+    "global_cap_usd": 10.0,
+    "project_cap_usd": 5.0,
+    "task_cap_usd": 1.0,
+    "attempt_cap_usd": 0.2,
+    "reservation_ttl_seconds": 300,
+    "on_cap_exceeded": "block_and_alert_owner"
+  },
+  "task_fixtures": [
+    {"id": "T-001", "title": "Build login form (synthetic)", "assignee": "frontend-junior", "depends_on": [], "expected_model": "mock-cheap/main"},
+    {"id": "T-002", "title": "Build login API (synthetic)", "assignee": "backend-junior", "depends_on": [], "expected_model": "mock-cheap/main"},
+    {"id": "T-003", "title": "Integrate login page with API (synthetic)", "assignee": "frontend-junior", "depends_on": ["T-001", "T-002"], "expected_model": "mock-cheap/main"},
+    {"id": "T-004", "title": "Write E2E test login flow (synthetic)", "assignee": "tester", "depends_on": ["T-003"], "expected_model": "mock-mid/main"},
+    {"id": "T-005", "title": "Review login feature (synthetic)", "assignee": "reviewer", "depends_on": ["T-004"], "expected_model": "mock-premium/main", "review": true}
+  ],
+  "escalation_fixture": {
+    "junior_to_senior": {"trigger": "2 consecutive_failures dengan error sama", "action": "reassign ke tier senior, notify supervisor"},
+    "senior_to_professional": {"trigger": "2 consecutive_failures pada tier senior", "action": "reassign ke tier professional + Owner notify"},
+    "no_auto_model_change": "eskalasi hanya via reassign profile; bukan mutation model override di tengah attempt"
+  }
+}

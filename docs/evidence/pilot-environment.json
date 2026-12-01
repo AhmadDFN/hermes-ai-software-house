@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1.0",
+  "work_package": "P02",
+  "pilot_repo_root": "D:\\dany-hermes-ai-house\\pilot",
+  "pilot_structure": {
+    "pilot/README.md": "Deskripsi lingkungan pilot + how-to",
+    "pilot/fixtures/mock-config.json": "Synthetic mock provider + profile + task fixtures (P03)",
+    "pilot/fixtures/network-policy.json": "Kebijakan akses jaringan mock (127.0.0.1 only)",
+    "pilot/tests/": "Tempat mock contract test P03",
+    "pilot/docs/": "Tempat bukti pengujian P03",
+    "pilot/.venv/": "Isolated Python 3.12 environment (stdlib only, tidak ada install dependency baru)"
+  },
+  "venv": {"python": "3.12.2 (C:/Python312/python.exe)", "stdlib_only": true, "pip_available": true, "new_dependencies_installed": false},
+  "synthetic_fixtures": ["mock-config.json", "network-policy.json"],
+  "data_policy": "Semua fixture fiktif; tanpa data pribadi, tanpa data production, tanpa credential asli (dummy keys only)",
+  "network_access_in_tests": "Dilarang untuk host non-127.0.0.1; diakali via pre-flight assertion di test runner",
+  "root_gitignore": "D:\\dany-hermes-ai-house\\.gitignore (secret, DB, backup, memory, venv, runtime data — semua diabaikan Git)",
+  "status": "READY_FOR_P03"
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Fixture kebijakan akses jaringan untuk mock tests. Implementasi harness WAJIB menegakkan: mock endpoint hanya 127.0.0.1; SEMUA host lain = BLOCKED.",
+  "network_policy": {
+    "allowed_hosts": ["127.0.0.1"],
+    "allowed_ports": [18081, 18082, 18083, 18084],
+    "blocked": ["internet", "provider endpoints", "*.nousresearch.com", "*.openai.com", "*.anthropic.com", "*.googleapis.com", "*.zhipuai.cn", "tamsroute*"],
+    "enforcement_note": "Harness memvalidasi base_url fixture dimulai dengan http://127.0.0.1 sebelum test; connection ke host lain harus gagal dengan assertion, bukan timeout.",
+    "verification_method": "static pre-flight assertion di test runner + tidak ada kredensial asli dalam fixtures"
+  },
+  "credentials_fixture": {
+    "MOCK_KEY_CHEAP": "dummy-key-not-real-0001",
+    "MOCK_KEY_MID": "dummy-key-not-real-0002",
+    "MOCK_KEY_PREMIUM": "dummy-key-not-real-0003",
+    "MOCK_KEY_FAILOVER": "dummy-key-not-real-0004",
+    "_note": "Dummy values, bukan credential asli. Tidak pernah diarahkan ke provider asli."
+  }
+}

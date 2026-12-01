@@ -1,0 +1,116 @@
+{
+  "manifest_version": "1.0",
+  "work_package": "P01",
+  "collected_at": "2026-12-01",
+  "source_root": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\hermes-agent",
+  "source_tag": "v0.23.5",
+  "source_commit": "a428f5344f777ccafe389c79d5b09384abef1437",
+  "git_status": "clean",
+
+  "key_source_files": {
+    "note": "Eksistensi terverifikasi via filesystem. Ini file yang dirujuk audit dan berguna untuk P03 spike.",
+    "hermes_cli/kanban_db.py": true,
+    "hermes_cli/kanban_db_dispatch.py": true,
+    "hermes_cli/kanban_db_graph.py": true,
+    "hermes_cli/kanban_decompose.py": true,
+    "hermes_cli/kanban_workflow.py": true,
+    "hermes_cli/kanban_worker_preflight.py": true,
+    "hermes_cli/middleware.py": true,
+    "hermes_cli/fallback_config.py": true,
+    "hermes_cli/model_cost_guard.py": true,
+    "hermes_cli/model_data_policy_guard.py": true,
+    "hermes_cli/proxy/server.py": true,
+    "hermes_cli/auth_codex.py": true,
+    "hermes_cli/profiles.py": true,
+    "hermes_cli/profiles_config.py": true,
+    "hermes_cli/profile_provision.py": true,
+    "hermes_cli/config_defaults.py": true
+  },
+
+  "config_defaults_verified": {
+    "file": "hermes_cli/config_defaults.py",
+    "size_bytes": 211109,
+    "total_lines": 3073,
+    "key_lines": {
+      "max_concurrent_sessions": 43,
+      "auxiliary.kanban_decomposer": 778,
+      "kanban.auto_subscribe_on_create": 1834,
+      "kanban.notify_in_gateway": 1837,
+      "kanban.dispatch_in_gateway": 1840,
+      "kanban.review_dispatch": 1843,
+      "kanban.dispatch_interval_seconds": 1845,
+      "kanban.failure_limit": 1848,
+      "kanban.orchestrator_profile": 1855,
+      "kanban.max_in_progress": 1869,
+      "kanban.max_in_progress_per_profile": 1876,
+      "kanban.dispatch_profiles": 1882,
+      "kanban.auto_decompose": 1885,
+      "kanban.auto_decompose_per_tick": 1888,
+      "kanban.dispatch_stale_timeout_seconds": 1891,
+      "kanban.reconcile_orphans": 1895
+    }
+  },
+
+  "kanban_db_schema": {
+    "database": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\kanban.db",
+    "task_count": 0,
+    "tables": {
+      "tasks": {
+        "columns_of_architectural_interest": {
+          "id": "TEXT",
+          "assignee": "TEXT (profile name)",
+          "status": "TEXT",
+          "workspace_kind": "TEXT",
+          "workspace_path": "TEXT",
+          "branch_name": "TEXT",
+          "claim_lock": "TEXT (lease)",
+          "claim_expires": "INTEGER (lease)",
+          "worker_pid": "INTEGER",
+          "last_heartbeat_at": "INTEGER",
+          "idempotency_key": "TEXT (duplicate prevention)",
+          "consecutive_failures": "INTEGER (failure_limit basis)",
+          "max_runtime_seconds": "INTEGER",
+          "max_retries": "INTEGER",
+          "model_override": "TEXT (per-task model routing)",
+          "provider_override": "TEXT (per-task provider routing)",
+          "reasoning_effort": "TEXT",
+          "goal_mode": "INTEGER",
+          "goal_max_turns": "INTEGER",
+          "workflow_template_id": "TEXT",
+          "completion_contract": "TEXT (verified completion)",
+          "block_kind": "TEXT",
+          "block_recurrences": "INTEGER",
+          "tenant": "TEXT (multi-home isolation)"
+        }
+      },
+      "task_links": {"purpose": "dependency DAG (parent_id -> child_id)"},
+      "task_events": {"purpose": "event log (kind, payload, run_id)"},
+      "task_runs": {"purpose": "run history: profile, claim, outcome, error, metadata"},
+      "task_comments": {"purpose": "comments with author"},
+      "task_attachments": {"purpose": "file attachments"},
+      "kanban_notify_subs": {"purpose": "notification subscriptions dengan last_event_id (dedupe)"},
+      "sqlite_sequence": {"purpose": "internal"}
+    }
+  },
+
+  "provider_plugins": {
+    "path": "plugins/model-providers",
+    "count": 38,
+    "list": ["actual", "ai-gateway", "alibaba", "alibaba-coding-plan", "anthropic", "arcee", "azure-foundry", "bedrock", "commandcode", "custom", "deepinfra", "deepseek", "fireworks", "gmi", "google", "huggingface", "kilocode", "kimi-coding", "lmstudio", "meta-ai", "minimax", "nebius-token-factory", "nous", "novita", "nvidia", "ollama-cloud", "openai-codex", "opencode-zen", "openrouter", "qwen-oauth", "router", "stepfun", "tencent-tokenhub", "upstage", "vertex", "xai", "xiaomi", "zai"],
+    "note": "Mencakup semua kebutuhan desain: custom (tamsroute), openai-codex (ChatGPT Plus), zai (GLM), anthropic, google (Gemini), openrouter, deepseek."
+  },
+
+  "native_cli_verified": {
+    "hermes_version_output": "Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77; Python 3.14.9; OpenAI SDK 2.54.0; Up to date",
+    "subcommands_relevant_to_architecture": {
+      "fallback": "Manage fallback providers (tried when the primary model fails)",
+      "proxy": "Local OpenAI-compatible proxy to OAuth providers",
+      "egress": "iron-proxy egress credential-injection firewall",
+      "secrets": "External secret sources (Bitwarden, 1Password)",
+      "codex-runtime": "Optional codex app-server runtime",
+      "kanban": "Durable SQLite task board, atomic claims, dependencies, isolated workspaces",
+      "profile": "Full profile lifecycle (create/delete/export/import/identity migration)",
+      "worktree": "Audit and reclaim git worktrees"
+    }
+  }
+}

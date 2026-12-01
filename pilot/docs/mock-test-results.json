@@ -1,0 +1,120 @@
+{
+ "started": true,
+ "tests": [
+  {
+   "name": "network_loopback_only",
+   "status": "PASS",
+   "detail": {
+    "checked": 4,
+    "all_loopback": true,
+    "names": [
+     "mock-cheap",
+     "mock-mid",
+     "mock-premium",
+     "mock-failover"
+    ]
+   }
+  },
+  {
+   "name": "no_real_credentials",
+   "status": "PASS"
+  },
+  {
+   "name": "mock_endpoint_serves",
+   "status": "PASS",
+   "detail": {
+    "model": "mock-cheap/main",
+    "usage": {
+     "prompt_tokens": 1,
+     "completion_tokens": 8,
+     "total_tokens": 9
+    }
+   }
+  },
+  {
+   "name": "budget_atomic_reservation_concurrent",
+   "status": "PASS",
+   "detail": {
+    "reserved": 6,
+    "blocked": 394,
+    "errors": 0
+   }
+  },
+  {
+   "name": "budget_cap_enforced",
+   "status": "PASS",
+   "detail": {
+    "reserved": 6,
+    "blocked": 4
+   }
+  },
+  {
+   "name": "policy_blocks_before_send",
+   "status": "PASS",
+   "detail": {
+    "outcomes": [
+     [
+      "mock-cheap",
+      "SENT_OK",
+      true
+     ],
+     [
+      "mock-mid",
+      "BLOCKED_PRE_SEND",
+      false
+     ],
+     [
+      "mock-premium",
+      "BLOCKED_PRE_SEND",
+      false
+     ]
+    ],
+    "blocked": 2,
+    "allowed": 1
+   }
+  },
+  {
+   "name": "native_contract_source_inspection",
+   "status": "PASS",
+   "detail": {
+    "test_proxy_forwarder_only_docstring": {
+     "proxy": "forwarder-only, tidak mediates request/response body"
+    },
+    "test_pre_api_request_observer_failopen": {
+     "pre_api_request": "observer-only, fail-open; return value diabaikan, tidak dapat blokir"
+    },
+    "test_pre_auxiliary_observer_failopen": {
+     "pre_auxiliary_call": "observer-only, fail-open; auxiliary tidak dapat diblokir via hook"
+    },
+    "test_middleware_has_execution_wrapper": {
+     "execution_middleware": "ADA; run_llm/run_tool_execution_middleware dapat short-circuit"
+    },
+    "test_config_no_fallback_sanitized": {
+     "fallback": "tidak ada fallback_providers aktif di sanitized config fixture"
+    },
+    "test_kanban_schema_from_fixture": {
+     "kanban_schema": "claim/lease, per-task model override, completion_contract, idempotency_key tersedia di fixture"
+    },
+    "test_native_backup_command_exists": {
+     "native_backup": "ADA parser dan command backup di hermes_cli/subcommands/backup.py; scope dapat mencakup credential"
+    }
+   }
+  }
+ ],
+ "negative_control": {
+  "tests_run": 1,
+  "failures": 1,
+  "errors": 0,
+  "was_successful": false,
+  "expected": "1 failure (intentional), was_successful=False",
+  "detected": true
+ },
+ "summary_normal": {
+  "tests_run": 7,
+  "passed": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "was_successful": true
+ }
+}

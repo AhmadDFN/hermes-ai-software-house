@@ -1,0 +1,15 @@
+{
+  "manifest_version": "1.0",
+  "work_package": "P02",
+  "restore_test_root": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\cache\\scratch\\restore-test-p02",
+  "tests": [
+    {"db": "state.db", "integrity_check": "ok", "tables": 38, "hash_match_backup": true, "status": "PASS"},
+    {"db": "kanban.db", "integrity_check": "ok", "tables": 8, "row_count_tasks": 0, "hash_match_backup": true, "status": "PASS"},
+    {"db": "projects.db", "integrity_check": "ok", "tables": 4, "hash_match_backup": true, "status": "PASS"},
+    {"db": "cron/executions.db", "integrity_check": "ok", "tables": 1, "hash_match_backup": true, "status": "PASS"}
+  ],
+  "file_copies_verified": {"skills": true, "plugins": true, "memories": true},
+  "method": "Restore ke lokasi terpisah (cache scratch), PRAGMA integrity_check, SHA-256 cocok dengan manifest",
+  "conclusion": "Backup konsisten dan dapat di-restor di lokasi terpisah. State bersih (kanban 0 tasks) siap untuk pilot.",
+  "status": "PASS"
+}

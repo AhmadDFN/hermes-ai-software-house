@@ -1,0 +1,161 @@
+{
+  "manifest_version": "1.0",
+  "work_package": "P01",
+  "collected_at": "2026-12-01",
+  "collected_by": "Hermes session (GLM-5.3 Flash), read-only audit",
+  "evidence_policy": "Setiap field diberi status: OBSERVED (teramati langsung), DEFAULT (dari config_defaults.py), RUNTIME_VERIFIED (diverifikasi pada runtime), PARTIAL, UNKNOWN. Tidak ada nilai yang dikarang.",
+
+  "host": {
+    "os": {"value": "Windows 11 (NT 10.0.26300)", "status": "OBSERVED"},
+    "os_edition": {"value": "Home (per audit sebelumnya)", "status": "PARTIAL", "note": "Edisi dari audit lama; platform string tidak membedakan edisi"},
+    "cpu": {"value": "Intel Core i5-11400H, 6 core / 12 thread", "status": "PARTIAL", "note": "Dari audit sebelumnya; verifikasi ulang via wmic gagal (access denied)"},
+    "ram_total": {"value": "~24 GB (per audit sebelumnya)", "status": "PARTIAL", "note": "wmic query gagal (access denied) pada sesi ini"},
+    "storage": {
+      "C:": {"total": "255G", "used": "203G", "available": "53G", "use_percent": 80, "status": "OBSERVED"},
+      "D:": {"total": "196G", "used": "127G", "available": "69G", "use_percent": 65, "status": "OBSERVED"}
+    },
+    "wsl": {"value": "Windows Subsystem for Linux is not installed", "status": "OBSERVED"},
+    "docker": {"value": "not found di PATH", "status": "OBSERVED"},
+    "litellm": {"value": "not found di PATH", "status": "OBSERVED"}
+  },
+
+  "tool_versions": {
+    "git": {"value": "2.56.1.windows.1", "status": "OBSERVED", "note": "CHANGED vs audit lama (2.45.2.windows.1)"},
+    "python_bundled_hermes": {"value": "3.14.9 (tools/python-3.14.9+20261021-win32-x64)", "status": "OBSERVED"},
+    "python_system": {"value": "UNKNOWN", "status": "UNKNOWN", "note": "Audit lama mencatat 3.12.2 di C:\\Python312; pemanggilan python/python3 dari bash session ini mengarah ke bundled Hermes python dan permission-denied. Tidak dapat diverifikasi tanpa akses tambahan."},
+    "node_bundled_hermes": {"value": "26.12.1 (tools/node-26.12.1-win32-x64)", "status": "OBSERVED"},
+    "node_system": {"value": "v24.18.0 (per audit lama)", "status": "PARTIAL"},
+    "pyyaml_in_hermes_python": {"value": false, "status": "OBSERVED", "note": "import yaml gagal di Python bundled Hermes (agent payload). Relevan untuk tooling custom: jangan mengandalkan PyYAML tanpa instalasi (memerlukan persetujuan)."},
+    "openai_sdk": {"value": "2.54.0", "status": "RUNTIME_VERIFIED", "note": "Dilaporkan oleh hermes --version"}
+  },
+
+  "hermes": {
+    "cli_version": {"value": "v0.23.5 (2026.9.24) stable", "status": "RUNTIME_VERIFIED", "note": "Output `hermes --version`: 'Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77'; Up to date"},
+    "install_method": {"value": "git", "status": "RUNTIME_VERIFIED"},
+    "install_directory": {"value": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\hermes-agent", "status": "RUNTIME_VERIFIED"},
+    "source_git_tag": {"value": "v0.23.5", "status": "OBSERVED"},
+    "source_commit": {"value": "a428f5344f777ccafe389c79d5b09384abef1437", "status": "OBSERVED"},
+    "desktop_package": {"value": "NousResearchInc.HermesAgent 2026.7946.591.0", "status": "OBSERVED"},
+    "runtime_determination": {
+      "runtime_vs_source": "SAME",
+      "conclusion": "Desktop app menjalankan source checkout git yang sama (commit a428f5344f77). Tidak ada version mismatch.",
+      "status": "RUNTIME_VERIFIED"
+    },
+    "source_integrity": {
+      "git_status_porcelain": "clean (kosong)",
+      "git_diff": "kosong",
+      "conclusion": "Tidak ada modifikasi lokal pada source inti Hermes.",
+      "status": "OBSERVED"
+    },
+    "terminal_backend": {"value": "local", "status": "OBSERVED", "note": "config.yaml: backend local"}
+  },
+
+  "config_effective": {
+    "note": "Perbandingan config.yaml eksplisit vs default di hermes_cli/config_defaults.py (v0.23.5). Jangan menyamakan DEFAULT dengan EFFECTIVE tanpa verifikasi runtime; nilai di bawah adalah effective-inferred (config resolver membaca default bila key tidak eksplisit).",
+    "config_file": {"path": "C:\\Users\\ASUS\\AppData\\Local\\hermes\\config.yaml", "size_bytes": 140673, "config_version": 54, "status": "OBSERVED"},
+    "model": {"value": "glm-5.2", "source": "EXPLICIT", "status": "OBSERVED"},
+    "provider": {"value": "custom (tamsroute)", "source": "EXPLICIT", "status": "OBSERVED"},
+    "fallback_providers": {"value": null, "source": "ABSENT", "status": "OBSERVED", "note": "TIDAK ada fallback chain dikonfigurasi. Jika tamsroute down: tidak ada backup."},
+    "credential_pool_strategies": {"value": null, "source": "ABSENT", "status": "OBSERVED"},
+    "kanban": {
+      "review_dispatch": {"value": true, "source": "EXPLICIT", "status": "OBSERVED"},
+      "auto_decompose": {"value": true, "source": "DEFAULT (config_defaults.py:1885)", "status": "OBSERVED", "note": "RISIKO TOKEN: tiap task Triage memicu auxiliary LLM call (kanban_decomposer)"},
+      "auto_decompose_per_tick": {"value": 3, "source": "DEFAULT (config_defaults.py:1888)", "status": "OBSERVED"},
+      "auto_subscribe_on_create": {"value": true, "source": "DEFAULT (config_defaults.py:1834)", "status": "OBSERVED"},
+      "notify_in_gateway": {"value": true, "source": "DEFAULT", "status": "OBSERVED"},
+      "dispatch_in_gateway": {"value": true, "source": "DEFAULT", "status": "OBSERVED"},
+      "dispatch_interval_seconds": {"value": 60, "source": "DEFAULT", "status": "OBSERVED"},
+      "failure_limit": {"value": 2, "source": "DEFAULT", "status": "OBSERVED"},
+      "dispatch_stale_timeout_seconds": {"value": 14400, "source": "DEFAULT", "status": "OBSERVED"},
+      "max_in_progress": {"value": null, "source": "DEFAULT (config_defaults.py:1869)", "status": "OBSERVED", "note": "RISIKO KRITIS PADA WINDOWS: MemTotal tidak terbaca -> None berarti NO CAP global untuk task running"},
+      "max_in_progress_per_profile": {"value": null, "source": "DEFAULT", "status": "OBSERVED", "note": "Tidak ada cap per-profile"},
+      "orchestrator_profile": {"value": "", "source": "DEFAULT", "status": "OBSERVED"},
+      "default_assignee": {"value": "", "source": "DEFAULT", "status": "OBSERVED"}
+    },
+    "auxiliary": {
+      "kanban_decomposer": {"value": "aux LLM task, timeout 180s", "source": "DEFAULT (config_defaults.py:778)", "status": "OBSERVED"},
+      "goal_judge": {"value": "aux LLM task, timeout 60s", "source": "DEFAULT", "status": "OBSERVED"},
+      "triage_specifier": {"value": "aux LLM task, timeout 120s", "source": "DEFAULT", "status": "OBSERVED"}
+    },
+    "approvals": {
+      "mode": {"value": "smart (asumsi default)", "source": "DEFAULT-INFERRED", "status": "PARTIAL", "note": "Key tidak eksplisit di config; nilai default dari dokumentasi. Perlu verifikasi runtime di P03."},
+      "mcp_reload_confirm": {"value": false, "source": "EXPLICIT", "status": "OBSERVED"},
+      "cron_mode": {"value": "deny (asumsi default)", "source": "DEFAULT-INFERRED", "status": "PARTIAL"},
+      "single_query_mode": {"value": "deny (asumsi default)", "source": "DEFAULT-INFERRED", "status": "PARTIAL"},
+      "unattended_mode": {"value": "deny (asumsi default)", "source": "DEFAULT-INFERRED", "status": "PARTIAL"}
+    },
+    "tool_loop_guardrails": {
+      "warnings_enabled": {"value": true, "source": "EXPLICIT", "status": "OBSERVED"},
+      "hard_stop_enabled": {"value": false, "source": "EXPLICIT", "status": "OBSERVED", "note": "Hard stop interaktif NONAKTIF; non-interaktif AKTIF"},
+      "non_interactive_hard_stop_enabled": {"value": true, "source": "EXPLICIT", "status": "OBSERVED"},
+      "hard_stop_after": {"exact_failure": 5, "same_tool_failure": 8, "idempotent_no_progress": 5, "source": "EXPLICIT", "status": "OBSERVED"}
+    },
+    "compression": {
+      "enabled": {"value": true, "source": "EXPLICIT", "status": "OBSERVED"},
+      "threshold": {"value": 0.50, "source": "EXPLICIT", "status": "OBSERVED", "note": "Compression memicu auxiliary LLM call; biaya harus dilacak"},
+      "max_attempts": {"value": 3, "source": "EXPLICIT", "status": "OBSERVED"}
+    },
+    "sessions": {
+      "max_concurrent_sessions": {"value": null, "source": "DEFAULT (config_defaults.py:43)", "status": "OBSERVED", "note": "Unbounded"},
+      "max_live_sessions": {"value": 16, "source": "DEFAULT", "status": "OBSERVED"}
+    },
+    "delegation": {
+      "max_turns": {"value": 150, "source": "EXPLICIT", "status": "OBSERVED", "note": "Per-session, bukan per-attempt; perhatian token"}
+    }
+  },
+
+  "databases": {
+    "state.db": {"size_bytes": 27721728, "wal_bytes_approx": 3100000, "status": "OBSERVED", "note": "Tumbuh ~917KB vs audit lama (26.80MB -> 27.72MB); WAL aktif"},
+    "kanban.db": {"size_bytes": 118784, "task_count": 0, "tables": ["tasks", "task_links", "task_comments", "sqlite_sequence", "task_events", "task_runs", "task_attachments", "kanban_notify_subs"], "status": "OBSERVED", "note": "Board kosong; schema terverifikasi penuh (lihat docs/evidence/source-files.json section kanban_schema)"},
+    "projects.db": {"size_bytes": 45056, "status": "OBSERVED"},
+    "cron_executions.db": {"exists": true, "status": "OBSERVED"}
+  },
+
+  "credentials_surface": {
+    "note": "Hanya existence check. NILAI TIDAK PERNAH DIBACA.",
+    "auth_json": {"exists": true, "status": "OBSERVED"},
+    "env_file": {"exists": true, "status": "OBSERVED"},
+    "vault_dir": {"exists": true, "status": "OBSERVED"},
+    "backups_dir": {"exists": true, "status": "OBSERVED"},
+    "curator_backups_dir": {"exists": true, "status": "OBSERVED"}
+  },
+
+  "native_capabilities_confirmed": {
+    "cli_subcommands": ["chat", "model", "moa", "fallback", "worktree", "browser", "secrets", "egress", "migrate", "codex-runtime", "gateway", "proxy", "lsp", "setup", "profile", "kanban", "send", "logout", "dashboard (per docs)"],
+    "kanban_subcommands": ["init", "boards", "create", "swarm", "list", "show", "assign", "set-model", "reclaim", "reassign", "diagnostics", "link", "unlink", "claim", "comment", "attach", "complete", "edit", "block", "schedule", "unblock", "request-review", "request-changes", "reopen-review", "promote", "archive", "tail", "dispatch", "daemon", "watch", "stats", "notify-subscribe", "notify-list", "notify-unsubscribe", "log", "runs", "heartbeat", "assignees", "context", "specify", "decompose", "gc", "repair"],
+    "kanban_native_features_from_schema": {
+      "task_dependency": "task_links table (parent_id, child_id)",
+      "claim_lease": "tasks.claim_lock + claim_expires + worker_pid + last_heartbeat_at",
+      "per_task_model_override": "tasks.model_override + provider_override + reasoning_effort",
+      "completion_contract": "tasks.completion_contract",
+      "goal_mode": "tasks.goal_mode + goal_max_turns",
+      "failure_tracking": "tasks.consecutive_failures + last_failure_error + max_retries",
+      "runs_history": "task_runs (profile, claim, outcome, error, metadata)",
+      "event_log": "task_events (kind, payload)",
+      "notify": "kanban_notify_subs dengan last_event_id (dedupe basis)",
+      "idempotency": "tasks.idempotency_key",
+      "workflow": "tasks.workflow_template_id + current_step_key",
+      "attachments": "task_attachments"
+    },
+    "profile_subcommands": ["list", "use", "create", "delete", "describe", "show", "alias", "rename", "export", "import", "install", "update", "info", "purge-identity", "migrate-identity"],
+    "provider_proxy": {"value": "hermes proxy: Local OpenAI-compatible proxy to OAuth providers", "status": "RUNTIME_VERIFIED"},
+    "egress": {"value": "hermes egress: iron-proxy credential-injection firewall", "status": "RUNTIME_VERIFIED"},
+    "secrets": {"value": "hermes secrets: Bitwarden, 1Password", "status": "RUNTIME_VERIFIED"},
+    "fallback_cli": {"value": "hermes fallback: manage fallback providers", "status": "RUNTIME_VERIFIED"}
+  },
+
+  "differences_vs_previous_audit": [
+    {"item": "git_version", "audit": "2.45.2.windows.1", "actual": "2.56.1.windows.1", "impact": "none_material"},
+    {"item": "state.db_size", "audit": "26.80 MB", "actual": "27.72 MB (+0.92 MB)", "impact": "none_material", "note": "Normal growth"},
+    {"item": "hermes_cli_up_to_date_flag", "audit": "not recorded", "actual": "'Up to date' pada hermes --version", "impact": "info_only"},
+    {"item": "semua item lain", "audit": "-", "actual": "match dengan audit", "impact": "none"}
+  ],
+
+  "security_notes": {
+    "secrets_read": false,
+    "secrets_printed": false,
+    "api_calls_made": false,
+    "hermes_modified": false,
+    "source_git_clean": true
+  }
+}

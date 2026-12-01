@@ -1,0 +1,17 @@
+----------------------------------------------------------------------
+Ran 7 tests in 1.748s
+
+OK
+======================================================================
+FAIL: test_intentional_failure (__main__.TestNegativeControl.test_intentional_failure)
+Tes ini SELALU gagal. Tujuan: membuktikan runner mendeteksi kegagalan dan exit nonzero.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\dany-hermes-ai-house\pilot\tests\run_all.py", line 138, in test_intentional_failure
+    self.assertEqual(1, 2, "Negative control: ini sengaja gagal untuk membuktikan runner mendeteksi kegagalan")
+AssertionError: 1 != 2 : Negative control: ini sengaja gagal untuk membuktikan runner mendeteksi kegagalan
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

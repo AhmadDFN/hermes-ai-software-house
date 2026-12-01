@@ -1,0 +1,80 @@
+{
+ "manifest_version": "1.0",
+ "work_package": "P02",
+ "created_at": "20261201-120335",
+ "backup_root": "C:/Users/ASUS/hermes-ai-house-backups/p02-20261201-120335",
+ "backup_manifest_file": "C:/Users/ASUS/hermes-ai-house-backups/p02-20261201-120335/backup-manifest.json",
+ "method": "SQLite online backup API (sqlite3.Connection.backup) + deterministic file copy. Tidak ada modifikasi pada instalasi aktif.",
+ "storage_capacity_before": {
+  "drive": "C:",
+  "available_gb": 53
+ },
+ "backup_location_restriction": "Lokasi di bawah user profile (C:/Users/ASUS/hermes-ai-house-backups), default ACL terbatas pada user; bukan direktori bersama, bukan repo Git, tanpa perubahan permission sistem.",
+ "native_backup_mechanism_checked": {
+  "hermes_backup_command": "ADA (parser di hermes_cli/subcommands/backup.py:16-35; implementasi di hermes_cli/backup.py:493). Quick snapshot mencakup .env/auth; full backup dapat mencakup credential. P02 backup sendiri TIDAK menggunakan native command.",
+  "native_config_backup": "backups/config/ berisi 9 snapshot config.yaml (terbaru 20261201-072940) - config backup native sudah dijalankan Hermes",
+  "profile_export": "Tersedia via 'hermes profile export'",
+  "conclusion": "Native hanya mencakup config backup otomatis + per-profile export; full-install konsisten backup (DB, skills, memories) dilakukan P02 via program deterministik",
+  "status": "OBSERVED"
+ },
+ "backup_scope": {
+  "included": [
+   {
+    "path": "state.db",
+    "method": "sqlite-online-backup",
+    "bytes": 31129600
+   },
+   {
+    "path": "kanban.db",
+    "method": "sqlite-online-backup",
+    "bytes": 118784
+   },
+   {
+    "path": "projects.db",
+    "method": "sqlite-online-backup",
+    "bytes": 45056
+   },
+   {
+    "path": "cron/executions.db",
+    "method": "sqlite-online-backup",
+    "bytes": 24576
+   },
+   {
+    "path": "skills/",
+    "method": "copytree",
+    "files": 753,
+    "bytes": 70744921
+   },
+   {
+    "path": "plugins/",
+    "method": "copytree",
+    "files": 321,
+    "bytes": 2464728
+   },
+   {
+    "path": "memories/",
+    "method": "copytree",
+    "files": 4,
+    "bytes": 2136
+   },
+   {
+    "path": "SOUL.md",
+    "method": "copy2",
+    "bytes": 667
+   }
+  ],
+  "excluded": [
+   "config.yaml (secret-bearing; sudah dicover native backups/config/)",
+   "auth.json (credential)",
+   ".env (credential)",
+   "vault/ (credential store)",
+   "gateway-connections.json (potensi token)",
+   "logs/, cache/, attachments/, pastes/, image_cache/, audio_cache/ (runtime data, regenerable)"
+  ]
+ },
+ "total_backup_bytes": 104530468,
+ "all_writes_succeeded": true,
+ "secrets_included": false,
+ "classification": "PRIVATE — backup memuat data sesi/memory privat; jangan commit ke Git; ACL user-profile default",
+ "scope_disclaimer": "Backup konsisten PER DATABASE (SQLite online backup), bukan transaksi serentak lintas seluruh DB dan file tree. Full recovery belum dibuktikan. Off-device recovery belum dibuktikan. Enkripsi at rest belum diverifikasi. ACL diperiksa hanya sampel (root, db/state.db, memories/). Folder manifest belum mencakup per-file checksum."
+}

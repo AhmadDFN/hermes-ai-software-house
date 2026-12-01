@@ -1,0 +1,40 @@
+# --- Secrets & credentials (JANGAN PERNAH commit) ---
+auth.json
+.env
+.env.*
+*.pem
+*.key
+credentials*
+vault/
+
+# --- Hermes runtime data & databases ---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+kanban/
+logs/
+cache/
+pending/
+attachments/
+
+# --- Backup artifacts (backup disimpan di luar repo: C:\Users\ASUS\hermes-ai-house-backups) ---
+backups/
+*backup*
+!docs/evidence/backup-manifest.json
+restore-test/
+
+# --- Memory pribadi ---
+memories/
+MEMORY.md
+USER.md
+
+# --- Python pilot environment ---
+pilot/.venv/
+__pycache__/
+*.pyc
+.venv/
+
+# --- OS / editor noise ---
+Thumbs.db
+desktop.ini
