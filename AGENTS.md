@@ -2,7 +2,7 @@
 
 Tujuan: menghasilkan software terverifikasi dengan biaya terkendali. Owner → ASPRI → Dynamic Supervisor Pool → Deterministic Control Plane → Dynamic Specialist Pool (frontend, backend, tester, independent reviewer, dokumentasi/knowledge).
 
-Mulai di root: baca PROJECT-STATE.md, BLOCKERS.md, laporan review terbaru dan hanya bagian pekerjaan aktif dari docs/IMPLEMENTATION-PLAN.md. Sumber desain: docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.2.md, docs/ENVIRONMENT-AUDIT.md dan docs/GAP-ANALYSIS.md. Jika bukti berbeda dari desain, catat versi, sumber dan dampaknya; minta keputusan Owner. Jangan menganggap status laporan lama sebagai approval.
+Mulai di root: baca PROJECT-STATE.md, BLOCKERS.md, NEXT-STEPS.md, laporan review terbaru dan docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md + docs/NATIVE-CONFIGURATION-PLAN.md (roadmap N01–N09). Sumber desain historis: docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.2.md, docs/ENVIRONMENT-AUDIT.md, docs/GAP-ANALYSIS.md. Roadmap lama P04–P18 SUPERSEDED. Jika bukti berbeda dari desain, catat versi, sumber dan dampaknya; minta keputusan Owner. Jangan menganggap status laporan lama sebagai approval.
 
 Utamakan program deterministik lalu fitur publik native Hermes. Satu dispatcher per board, satu pemilik retry, satu jalur review independen. Junior First; GLM First bila kompeten dan ekonomis. Bedakan gangguan provider dari kegagalan kemampuan. Pisahkan model, tier, route, credential, billing dan quota scope. Fallback/failback hanya ke route yang diizinkan; reservasi kuota dan anggaran sebelum kirim. Jangan membeli kredit, upgrade, atau mengaktifkan fallback berbayar otomatis di luar anggaran.
 

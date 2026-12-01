@@ -5,6 +5,8 @@
 **Acuan:** [Master Design v0.2](HERMES-AI-HOUSE-MASTER-DESIGN-v0.2.md) · [Environment Audit](ENVIRONMENT-AUDIT.md) · [Gap Analysis](GAP-ANALYSIS.md).  
 **Baseline:** Windows 11 Home, Hermes checkout `v0.23.5` / `a428f5344f777ccafe389c79d5b09384abef1437`, Desktop `2026.7946.591.0`; custom provider `tamsroute`, default `glm-5.2`.
 
+> **STATUS UPDATE 2026-12-01:** Roadmap P04–P18 di bawah ini telah **SUPERSEDED** oleh Architecture Pivot v0.3 (Native-First). Lihat `docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md` dan `docs/NATIVE-CONFIGURATION-PLAN.md` (roadmap N01–N09). P01–P03 tetap PARTIAL (historical). Jangan eksekusi P04–P18.
+>
 > Untuk Codex/Hermes/maintainer: baca ketiga dokumen acuan sebelum melakukan pekerjaan. Ini adalah rencana, bukan otorisasi menjalankan perintah. Jangan mengeksekusi langkah apa pun, menghubungkan akun, membuat repository di host, memasang WSL/Docker, atau mengubah instalasi sampai Owner memberikan persetujuan untuk tahap terkait. Jangan menganggap draft kode/YAML di sini sebagai format API native yang siap dipakai. Semua acceptance tests belum dijalankan.
 
 ## 1. Tujuan dan batas scope

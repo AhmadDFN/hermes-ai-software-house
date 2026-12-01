@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-01 — Architecture Pivot v0.3 (Native-First)
+
+- Owner memutuskan pivot: organisasi AI Software House DI DALAM Hermes Agent, bukan aplikasi baru
+- Prinsip: Configuration First, Native Features First, Skills First, Official Plugin Second, Custom Development Last, Cloud Ready
+- P04–P18 SUPERSEDED (WSL2/Docker, custom Control Plane/Gateway/BudgetLedger/Mission Control/scheduler deferred)
+- Roadmap baru N01–N09 (Native Configuration Audit → Optional Cloud Migration)
+- Dokumen baru: docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md, docs/NATIVE-CAPABILITY-MATRIX.md, docs/NATIVE-CONFIGURATION-PLAN.md
+- State files diupdate: PROJECT-STATE, PROGRESS, DECISIONS (D19–D28), BLOCKERS (B-11/B-12 DEFERRED, B-13/B-14 new), NEXT-STEPS
+- IMPLEMENTATION-PLAN.md: banner SUPERSEDED ditambahkan
+- P01–P03 tetap PARTIAL (historical); evidence/ADR/review/remediation tetap sebagai referensi
+- Keputusan baru: D19 (pivot), D20 (P04-P18 superseded), D21 (manual cost control), D22 (advanced-delegation candidate), D23 (GitHub candidate), D24 (Desktop Commander excluded), D25 (Business Web Hosting not runtime), D26 (N01-N09), D27 (P01-P03 PARTIAL), D28 (SOUL ≠ security)
+- PLANNING ONLY: tidak ada eksekusi tanpa persetujuan Owner per fase
+
 ## 2026-12-01 — P03-R1 Remediation selesai
 
 - R01: PROJECT-STATE updated to PARTIAL per independent review

@@ -3,8 +3,10 @@
 | Field | Nilai |
 |-------|-------|
 | Project | Hermes AI Software House |
-| Fase | Phase 0 (P01–P03) — PARTIAL (post independent review + P03-R1 remediation) |
-| Work package aktif | — (P04 proposal siap; menunggu persetujuan A1 Owner) |
+| Fase | Architecture Pivot v0.3 (Native-First) — PLANNING ONLY |
+| Roadmap aktif | N01–N09 (lihat docs/NATIVE-CONFIGURATION-PLAN.md) |
+| Roadmap lama | P04–P18 SUPERSEDED; P01–P03 PARTIAL (historical) |
+| Work package aktif | — (menunggu persetujuan Owner untuk mulai N01) |
 | Hermes baseline | v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 |
 | Default model | glm-5.2 |
 | Provider | custom (tamsroute) |
@@ -12,11 +14,14 @@
 | Pilot venv | .venv Python 3.12 stdlib-only |
 | Backup | C:\Users\ASUS\hermes-ai-house-backups\p02-20261201-120335\ (PRIVATE, terbatas) |
 | ADR ditulis | docs/adr/001..005 + 2 matrix (003–005 DRAFT, belum diratifikasi teknis) |
-| Status P01 | PARTIAL — inventory PASS, runtime/config efektif PARTIAL |
-| Status P02 | PARTIAL — DB snapshot/restore PASS, backup terbatas memuat data privat |
-| Status P03 | PARTIAL — 6/7 test aman lulus ulang; runner diperbaiki; coverage 16 skenario dipetakan |
-| Independent review | docs/reports/PHASE-0-INDEPENDENT-REVIEW.md (CONDITIONAL GO untuk P04) |
-| Remediation | docs/reports/PHASE-0-REMEDIATION-REPORT.md |
+| Status P01 | PARTIAL (historical) — inventory PASS, runtime/config efektif PARTIAL |
+| Status P02 | PARTIAL (historical) — DB snapshot/restore PASS, backup terbatas PRIVATE |
+| Status P03 | PARTIAL (historical) — mock tests diperbaiki; coverage 16 skenario dipetakan |
+| Status P04–P18 | SUPERSEDED oleh Architecture Pivot v0.3 |
+| Roadmap aktif | N01–N09 (Native-First) |
+| Independent review | docs/reports/PHASE-0-INDEPENDENT-REVIEW.md (CONDITIONAL GO — tetap relevan sebagai batasan) |
+| Remediation | docs/reports/PHASE-0-REMEDIATION-REPORT.md (historical) |
+| Master Design | v0.3 (docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md) — OWNER_APPROVED |
 
 ## Evidence (Phase 0 — PARTIAL)
 

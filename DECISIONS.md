@@ -32,3 +32,18 @@ Keputusan arsitektur dan operasional. Status lifecycle: PROPOSED → OWNER_APPRO
 - Developer tidak memiliki otoritas final untuk meloloskan hasil sendiri.
 - Actual settlement mencatat biaya yang benar-benar terjadi; jangan menolak pencatatan biaya aktual hanya agar ledger terlihat di bawah cap.
 - Jangan menjanjikan hard cap yang tidak dapat ditegakkan oleh upstream provider.
+
+## Architecture Pivot v0.3 (2026-12-01)
+
+| ID | Keputusan | Status | Alasan |
+|----|-----------|--------|--------|
+| D19 | Architecture Pivot v0.3: Native-First (organisasi DI DALAM Hermes) | OWNER_APPROVED | Owner: manfaatkan Hermes native semaksimal mungkin; Custom Development Last |
+| D20 | P04–P18 SUPERSEDED; WSL2/Docker, custom Control Plane/Gateway/BudgetLedger/Mission Control/scheduler/website/database orchestration DEFERRED | OWNER_APPROVED | Pivot; tetap sebagai referensi historis |
+| D21 | Kontrol biaya = manual oversight + provider limits + Owner approval (no hard cap claims) | OWNER_APPROVED | Native tidak punya hard budget enforcement (H1); tidak ada custom ledger aktif |
+| D22 | Advanced Delegation (official plugin) = kandidat; evaluasi N05; jangan pasang tanpa persetujuan | PROPOSED | Compatible v0.23.5; model_map + profile_routes |
+| D23 | GitHub = kandidat penyimpanan (code/docs/skills/template tanpa credential); tidak diintegrasikan sekarang | PROPOSED | Cloud ready; no integration this phase |
+| D24 | Desktop Commander EXCLUDED dari arsitektur | OWNER_APPROVED | Owner decision: bukan dependency |
+| D25 | Business Web Hosting bukan runtime Hermes tahap ini | OWNER_APPROVED | Untuk deployment aplikasi masa depan |
+| D26 | Roadmap baru N01–N09 (Native Configuration Audit → Optional Cloud Migration) | OWNER_APPROVED | Lihat docs/NATIVE-CONFIGURATION-PLAN.md |
+| D27 | P01–P03 tetap PARTIAL (tidak PASS menyeluruh); remediation dokumentasi selesai | OWNER_APPROVED | Per independent review |
+| D28 | SOUL.md/profile/prompt BUKAN security isolation; supervised-only sampai isolasi memadai | OWNER_APPROVED | C1/H1/H3/H4 dari independent review tetap berlaku |

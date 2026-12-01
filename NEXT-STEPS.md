@@ -1,22 +1,43 @@
 # NEXT-STEPS
 
-## Menunggu persetujuan Owner (P04 tidak dimulai otomatis)
+## Architecture Pivot v0.3 — Roadmap N01–N09 (PLANNING ONLY)
 
-1. A1 untuk P04: persetujuan instalasi WSL2 (reboot) + network/mount policy — lihat docs/reports/P04-SANDBOX-PROPOSAL.md
-2. A2/A3: identifikasi paket token Owner + kontrak tamsroute — clear B-03, B-08
+Menunggu persetujuan Owner untuk mulai N01 (read-only audit). Tidak ada konfigurasi Hermes tanpa persetujuan per fase.
+
+### N01 — Native Configuration Audit (read-only, no approval needed)
+1. Verifikasi effective config (delegation, auxiliary, kanban, approvals) — clear B-01
+2. Verifikasi profiles yang ada (saat ini default only)
+3. Verifikasi kanban boards (saat ini kosong)
+4. Verifikasi dashboard profile create capability — clear B-14
+5. Update capability matrix berdasarkan temuan
+
+### N02–N06 (butuh A1-lite: membuat profile/SOUL/skill/board = ubah hermes home)
+- N02: Organization profiles (design + dry-run YAML)
+- N03: SOUL.md & role instructions
+- N04: Skills & shared knowledge mapping
+- N05: Advanced Delegation evaluation (butuh persetujuan plugin)
+- N06: Native Kanban workflow design + config keys pilot
+
+### N07 (butuh Owner supervision + A2/A3)
+- Controlled pilot project (synthetic, supervised)
+
+### N08 (read + reports)
+- Evaluation & optimization
+
+### N09 (future, separate approval)
+- Optional cloud migration
+
+## Keputusan terbuka untuk Owner
+
+1. Persetujuan mulai N01 (read-only)
+2. A2/A3: identifikasi paket token Owner + kontrak tamsroute
 3. D12: pin superpowers revision
-4. D14: ratifikasi teknis ADR 003-005 (setelah bukti P04-P10)
-
-## P04 (setelah A1)
-
-1. Instalasi WSL2 + konfigurasi network/mount policy
-2. Sandbox canary tests (traversal, credential, egress, subprocess)
-3. Satu synthetic worker tanpa real-provider access
-4. Runtime verification approvals.mode (B-01)
-5. Role profiles pilot setelah sandbox aman
+4. D22: persetujuan plugin advanced-delegation (N05)
+5. D23: GitHub integration (future)
+6. Role permanen vs subagent decision (N02)
 
 ## Housekeeping
 
 - Repo git belum ada commit pertama — commit setelah Owner persetujuan
-- Backup P02 (PRIVATE) dipertahankan sampai P04 selesai
-- BudgetLedger regression documented — target P06 untuk hard cap implementation
+- Backup P02 (PRIVATE) dipertahankan
+- Semua evidence historis (P01–P03, ADR, review, remediation) tetap sebagai referensi

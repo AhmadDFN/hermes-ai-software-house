@@ -1,0 +1,166 @@
+# Native Capability Matrix
+
+Status legend:
+- **VERIFIED** = teramati/terverifikasi pada instalasi aktual (OBSERVED/RUNTIME_VERIFIED)
+- **SOURCE** = tersedia di source code/config schema, belum dieksekusi pada runtime
+- **PLUGIN** = membutuhkan plugin (belum terpasang atau belum diverifikasi aktif)
+- **LIMITED** = tersedia tetapi dengan batasan terdokumentasi
+- **NONE** = tidak tersedia native
+
+Baseline: Hermes v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437, Desktop 2026.7946.591.0.
+
+## 1. Runtime & Interface
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Desktop app GUI chat | VERIFIED | WindowsApps package | package 2026.7946.591.0 terpasang | Antarmuka utama Owner |
+| Web dashboard | VERIFIED | `hermes dashboard` port 9119 | CLI help + docs | Tabs: Config, API Keys, Skills, MCP, Models, Chat; profile switcher |
+| CLI | VERIFIED | `hermes` | `hermes --version` v0.23.5 | 44+ subcommand |
+| TUI | SOURCE | `--tui` flag | CLI help | Tidak dieksekusi |
+| Profile creation via dashboard GUI | UNKNOWN | dashboard profile switcher | docs: switcher muncul jika >1 profile | Kemampuan create via GUI belum diverifikasi — N01 |
+
+## 2. Profiles & Identity
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| profile CLI (create/delete/rename/describe/export/import) | VERIFIED | `hermes profile` | CLI help | Full lifecycle |
+| Profile-scoped HERMES_HOME + dispatcher spawn | SOURCE | config_defaults.py:1827-1829 | comment + docs | Dispatcher inject `hermes -p <assignee>` |
+| Per-profile config.yaml | SOURCE | `~/.hermes/profiles/<name>/config.yaml` | docs | Profiles dir belum ada (audit) |
+| Per-profile SOUL.md | SOURCE | profile home | docs + skill reference | Setiap profile bawa own files |
+| Per-profile skills/ | SOURCE | profile home/skills/ | docs | 86 skill global saat ini |
+| Per-profile memories/ | SOURCE | profile home/memories/ | docs | MEMORY.md/USER.md global ada |
+| Bot Mode (named bots) | SOURCE | docs | tidak diverifikasi | Profiles sebagai named bots dengan chat/role/model/skills/avatar |
+| Profile distributions (export/import) | VERIFIED CLI | `hermes profile export/import` | CLI help | Share setup antar mesin — cloud ready |
+
+## 3. SOUL.md & Instructions
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Global SOUL.md | VERIFIED | `C:\Users\ASUS\AppData\Local\hermes\SOUL.md` | file exists 667 bytes | Identitas agent |
+| Per-profile SOUL.md | SOURCE | profile home | docs | Role instructions per profile |
+| AGENTS.md (project rules) | VERIFIED | project repo `D:\dany-hermes-ai-house\AGENTS.md` | file exists | Instruksi permanen coding agent |
+| Context file scanning (prompt injection) | SOURCE | security layer 6 | docs | Pattern scanner sebelum system prompt |
+
+## 4. Skills
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Skills loader (SKILL.md) | VERIFIED | `hermes home/skills/` | 86 SKILL.md files | Format YAML frontmatter + markdown |
+| Skills install CLI | SOURCE | `hermes skills install` | docs | Tidak dieksekusi |
+| Superpowers bundle | VERIFIED | plugins/superpowers v7.0.2 | install-metadata | TIDAK pinned (B-02); pre_llm_call hook |
+| RTK rewrite | VERIFIED | plugins/rtk-rewrite 1.0.1 pinned | install-metadata | pre_tool_call; fails open; rtk binary aktif? UNKNOWN |
+| advanced-delegation:model-routing skill | UNKNOWN | skill catalog (system) | visible in skills_list | Plugin official; aktivasi UNKNOWN; compatible v0.23.5 (needs ≥0.22.5); N05 |
+| Custom skill creation | SOURCE | skills/<name>/SKILL.md | docs | N04 |
+
+## 5. Memory
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Global MEMORY.md / USER.md | VERIFIED | hermes home/memories/ | files exist | Persistent across sessions |
+| Per-profile memory | SOURCE | profile home/memories/ | docs | |
+| memory_query_rewrite auxiliary | SOURCE | config_defaults.py auxiliary.memory_query_rewrite | | Aux LLM untuk query rewrite |
+| session_search | SOURCE | state.db + FTS5 | docs | Tidak menggunakan aux LLM lagi (#27590) |
+
+## 6. Kanban
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Board CRUD + task lifecycle | VERIFIED | `hermes kanban` 44 subcommand | CLI help | triage→todo→ready→running→blocked→review→done→archived |
+| Dependency DAG | SOURCE | task_links + `_parents_satisfied` | kanban_db.py:2640-2690 | Parent check sebelum complete/review |
+| Claim/lease/heartbeat/stale reclaim | SOURCE | tasks columns + defaults | schema | claim_lock + claim_expires + worker_pid + last_heartbeat_at; stale 14400s |
+| Per-task model/provider override | VERIFIED CLI | `hermes kanban set-model` | CLI help | tasks.model_override + provider_override + reasoning_effort |
+| Completion contract | SOURCE | tasks.completion_contract | schema | H3: complete_task accepts ready+review; perlu disiplin alur |
+| Review workflow | VERIFIED CLI | request-review/request-changes/reopen-review | CLI help | H3: request_review dapat reassign same card |
+| Review dispatch (auto-spawn reviewer) | SOURCE | kanban.review_dispatch=true (default) | config_defaults.py:1843 | Auto-claim review + spawn sdlc-review skill |
+| Auto-decompose triage | SOURCE | kanban.auto_decompose=true (default) | config_defaults.py:1885 | RISIKO TOKEN; set false di pilot |
+| Goal mode | SOURCE | tasks.goal_mode + goal_max_turns + goal_judge aux | schema | Auxiliary judge per turn |
+| Swarm | VERIFIED CLI | `hermes kanban swarm` | CLI help | Parallel workers → verifier → synthesizer |
+| Notify subscriptions | SOURCE | kanban_notify_subs + auto_subscribe_on_create=true | schema + defaults | last_event_id dedupe |
+| Workflow templates | SOURCE | tasks.workflow_template_id + current_step_key | schema | |
+| Dispatch in gateway / daemon | SOURCE | dispatch_in_gateway=true (default) | config_defaults.py:1840 | ~300µs per idle tick |
+| max_in_progress | LIMITED | kanban.max_in_progress=None (default) | config_defaults.py:1869 | None di Windows = NO CAP; set eksplisit di pilot |
+| /review command | SOURCE | docs | delegation docs | Spawns independent full-privilege reviewer subagent |
+
+## 7. Delegation & Subagents
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| delegate_task (default backend) | VERIFIED | tool contract | tool description | Children inherit parent model unless pinned |
+| delegation.model / delegation.provider | SOURCE | config.yaml top-level | docs + tool | Route subagents ke model/provider berbeda |
+| delegation.max_concurrent_children | SOURCE | config.yaml | docs | Concurrency cap; set konservatif |
+| delegation.fallback_providers | SOURCE | config.yaml | docs | Per-delegation fallback chain |
+| Model routes (model_map) | PLUGIN | `delegation.backend: model_map` | advanced-delegation docs | Official plugin; agent picks named route per task |
+| Profile routes (profile_routes) | PLUGIN | `delegation.backend: profile_routes` | advanced-delegation docs | Subagent runs AS profile (model/cred/SOUL/skills/terminal) |
+| `/delegation` slash command | PLUGIN | advanced-delegation | docs | Save mode for session; --now apply |
+| `hermes delegation config` | PLUGIN | advanced-delegation CLI | docs | Create/edit/delete routes |
+| Desktop Commander | NONE (excluded) | — | Owner decision | Bukan dependency project |
+
+## 8. Models & Providers
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| 38 provider adapters | VERIFIED | plugins/model-providers/ | filesystem | custom, openai-codex, zai, anthropic, google, openrouter, deepseek, dll. |
+| custom provider (tamsroute) active | VERIFIED | config.yaml provider=custom | config scan | Default model glm-5.2 |
+| Codex OAuth adapter | SOURCE | auth_codex.py + openai-codex plugin | filesystem | codex-runtime CLI VERIFIED; entitlement UNKNOWN |
+| codex_responses mode (main turn) | SOURCE | turn_api_call.py:107 | source | Via execution middleware wrapper |
+| codex_app_server runtime | SOURCE | conversation_loop.py:1594-1610 | source | Proses terpisah; bypasses execution middleware (C1) |
+| Fallback providers | VERIFIED CLI / LIMITED | `hermes fallback` + config | CLI help | CLI ada; NOT CONFIGURED (absent); no hard budget enforcement |
+| Credential pools | SOURCE | config absent | docs | Strategies: fill_first/round_robin/least_used/random |
+| Auxiliary models per fungsi | SOURCE | config_defaults.py auxiliary.* | source | kanban_decomposer, goal_judge, triage_specifier, curator, monitor, compression |
+| MoA (Mixture of Agents) | VERIFIED CLI | `hermes moa` | CLI help | Provider/model slots; tidak dieksekusi |
+| model_cost_guard | LIMITED | hermes_cli/model_cost_guard.py | source | Warning only; bukan hard cap (H1) |
+| `hermes model` (interactive picker) | VERIFIED CLI | `hermes model` | CLI help | --refresh; OAuth flows |
+| Per-task model override (Kanban) | VERIFIED CLI | `hermes kanban set-model` | CLI help | Eskalasi tanpa profile penggandaan |
+
+## 9. Security
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Dangerous command approval (smart/manual/off) | SOURCE/PARTIAL | config approvals.mode | docs | Mode tidak eksplisit di config (B-01); default smart assumed |
+| cron_mode/single_query_mode/unattended_mode | SOURCE | config approvals.* | docs | Default deny |
+| File write safety (denylist + optional sandbox) | SOURCE | security layer 3 | docs | |
+| MCP credential filtering | SOURCE | security layer 5 | docs | Env var isolation untuk MCP subprocess |
+| Context file scanning | SOURCE | security layer 6 | docs | Prompt injection detection |
+| Cross-session isolation | SOURCE | security layer 7 | docs | Sessions tidak saling akses |
+| Input sanitization (workdir validation) | SOURCE | security layer 8 | docs | Shell injection prevention |
+| Tool loop guardrails | VERIFIED | config tool_loop_guardrails | config scan | warnings on; hard_stop interactive off; non-interactive on |
+| pre_tool_call hook (plugin, fail-closed) | VERIFIED installed | rtk-rewrite plugin | plugins.json | Dapat block/modify; fails open jika rtk binary missing |
+| pre_llm_call hook | VERIFIED installed | superpowers plugin | plugins.json | Bootstrap skill discipline |
+| Observer hooks (pre/post_api_request, pre/post_auxiliary_call) | VERIFIED source | turn_api_request.py:62-112, auxiliary_hooks.py | source | Observer-only, fail-open (C1) |
+| Execution middleware (short-circuit) | RUNTIME_VERIFIED | middleware.py:136-160, turn_api_call.py:139 | reviewer probe | DENY=0 send; exception=1 send (fail-open); coverage tidak universal |
+| Egress iron-proxy | VERIFIED CLI | `hermes egress` | CLI help | Credential injection untuk sandbox; not configured |
+| Native proxy | VERIFIED source | proxy/server.py:1-5 | docstring | Forwarder-only; bodies never mediated |
+| Sandbox isolation (WSL2/Docker) | NONE | host | P01 audit | Deferred; supervised-only sampai tersedia |
+
+## 10. Cost & Budget
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| Hard budget enforcement | NONE | — | independent review H1 | Tidak ada native; manual oversight + owner approval + provider limits |
+| Usage tracking (session_model_usage) | SOURCE | state.db table | restore-verification | 31 rows; read-only query untuk N08 |
+| Usage dashboard (provider) | UNKNOWN | provider portal | — | N08: verifikasi via provider dashboard |
+| model_cost_guard (warning) | LIMITED | model_cost_guard.py | source | Warning only |
+
+## 11. Backup & Ops
+
+| Fitur | Status | Lokasi/Config | Bukti | Catatan |
+|---|---|---|---|---|
+| `hermes backup` command | VERIFIED source | subcommands/backup.py:16-35, backup.py:493 | source | Full + quick; scope dapat mencakup credential (H4) |
+| SQLite online backup (method) | VERIFIED | P02 backup | backup-manifest.json | Konsisten per DB; PRIVATE |
+| Config auto-backup | VERIFIED | backups/config/ | filesystem | 9 snapshot; terbaru 20261201-072940 |
+| `hermes profile export` | VERIFIED CLI | `hermes profile export` | CLI help | Per-profile archive |
+| Cron jobs | VERIFIED CLI | `hermes cron` | CLI help + cron/ dir | executions.db; per-job model override |
+
+## Ringkasan status per kategori
+
+| Kategori | VERIFIED | SOURCE | PLUGIN | LIMITED | NONE/UNKNOWN |
+|---|---|---|---|---|---|
+| Interface | 3 | 1 | 0 | 0 | 1 |
+| Profiles | 2 | 6 | 0 | 0 | 1 |
+| SOUL/Skills/Memory | 5 | 5 | 0 | 0 | 1 |
+| Kanban | 4 | 10 | 0 | 1 | 0 |
+| Delegation | 1 | 3 | 4 | 0 | 1 (excluded) |
+| Models/Providers | 4 | 6 | 0 | 2 | 0 |
+| Security | 3 | 8 | 0 | 0 | 1 (sandbox) |
+| Cost | 0 | 1 | 0 | 1 | 2 |
+| Backup/Ops | 4 | 0 | 0 | 0 | 0 |

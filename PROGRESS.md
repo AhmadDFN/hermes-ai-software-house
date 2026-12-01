@@ -41,6 +41,10 @@
 - docs/reports/P04-SANDBOX-PROPOSAL.md
 - Hermes integrity terjaga: git clean, kanban 0 tasks
 
-## Status keseluruhan Phase 0
+## P04–P18 — SUPERSEDED
 
-PARTIAL. P04 proposal siap; menunggu persetujuan A1 Owner.
+Roadmap P04–P18 telah superseded oleh Architecture Pivot v0.3 (Native-First). Lihat docs/HERMES-AI-HOUSE-MASTER-DESIGN-v0.3.md dan docs/NATIVE-CONFIGURATION-PLAN.md (N01–N09). P04 sandbox proposal (docs/reports/P04-SANDBOX-PROPOSAL.md) tetap sebagai referensi historis.
+
+## Status keseluruhan
+
+Phase 0 (P01–P03) PARTIAL (historical). P03-R1 remediation selesai. Architecture Pivot v0.3 diterima Owner. Roadmap baru N01–N09 (PLANNING ONLY). Menunggu persetujuan Owner untuk mulai N01.
