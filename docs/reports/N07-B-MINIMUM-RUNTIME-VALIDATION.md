@@ -150,3 +150,9 @@ Ini akan resume sesi yang sudah terpin dengan model cx/gpt-6-sol, provider custo
 **Rollback:** hapus sesi via hermes -p aspri sessions delete local-05e08b8c7789fd918ad06ad335d985cec2c950777fc2fe43096d76b7727e773e --yes. Tidak ada perubahan config profile atau Hermes core pada checkpoint ini.
 
 Tidak ada commit atau push. Tidak ada provider smoke atau inference.
+
+### Checkpoint — Organization Awareness Correction
+
+**PARTIAL PASS (offline file validation only).** Owner melaporkan smoke test pertama Alfina memahami identitas, ECO/SMART/MAX, pemisahan project, cost intelligence, dan authority policy secara konseptual, tetapi belum mengenali roster. Roster ringkas dan identik ditambahkan ke keenam SOUL.md profil organisasi (aspri, supervisor, frontend, backend, tester, reviewer). Snapshot privat preimage berada di `C:\Users\ASUS\hermes-ai-house-backups\N07-ORG-ROSTER-20261202-034415`; tidak ada snapshot masuk repository.
+
+Validasi offline: keenam file memuat roster tepat sekali; identitas/role masing-masing profil tetap; tidak ditemukan “Kirana”; seluruh isi sebelum roster identik dengan preimage. Ini tidak menguji pemuatan system prompt atau pemahaman agent. Metadata smoke/session sebelumnya hanya tersedia secara historis pada bagian ASPRI-PILOT-01 di atas (lazy=True, usage.calls=0, belum ada inference); sesi tidak dibuka/resume dan tidak ada inference tambahan. Tidak dapat membuktikan apakah perubahan SOUL berlaku pada sesi yang telah berjalan; untuk uji roster, Owner harus memulai sesi baru pada profil Alfina agar SOUL dibaca saat penyusunan konteks. N07/runtime readiness tidak berubah; tidak ada konfigurasi Hermes, session pilot, provider/model, delegation guard, atau Kanban yang diubah.
