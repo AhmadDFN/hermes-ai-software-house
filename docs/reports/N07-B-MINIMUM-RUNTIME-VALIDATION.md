@@ -166,3 +166,282 @@ Validasi offline: keenam file memuat roster tepat sekali; identitas/role masing-
 3. **Bukti sesi baru di `state.db`:** sesi baru `local-3430a65443e23c9c0ce2ec19163a740b663b19481c306840e1cf6466e3dd33d5` (`started_at` `2026-12-02T04:00:44`) memiliki `system_prompt_hash` `123f10d56524c83704bf67d61b8a3ec9a6e4e79b2925cbf230a038f72fcbe98c` (14.925 karakter) yang memuat penuh `## Organization Roster` tanpa marker truncation. Pada msg 38 (`04:00:58`), Alfina menjawab lengkap keenam anggota, ID teknis, tanggung jawab, hierarki, penyusun instruksi teknis (`Raka`), dan independent reviewer (`Dimas`). Status tetap mencatat batas bukti: msg 37 tidak menguji klausul larangan izin delegation/tool baru.
 
 **Tindakan:** tidak mengubah `SOUL.md` (tidak ada truncation), config, model, provider, delegation guard, Kanban, atau Hermes core; tidak ada inference tambahan, restart, commit, atau push.
+
+### Checkpoint — Organization Awareness PASS
+
+**PASS (berdasarkan hasil percakapan yang dilaporkan Owner).** Owner mengonfirmasi smoke test Alfina berhasil setelah memakai sesi yang benar: keenam nama, ID teknis, hierarki, dan tanggung jawab dijawab dengan benar. Penyebab kegagalan sebelumnya terkait session context; investigasi `SOUL.md` tidak diulang.
+
+### Checkpoint — N07 Native Fallback Configuration
+
+**CONFIGURED & OFFLINE_VERIFIED (static, zero inference); RUNTIME_VERIFIED: NOT RUN.** Snapshot privat preimage disimpan di `C:\Users\ASUS\AppData\Local\hermes\backups\N07-fallback-20261202\` (`manifest.json` + 6 preimage `config.yaml`). Konfigurasi dilakukan via `hermes -p <role> config set fallback_providers ...` dan diverifikasi dengan `hermes -p <role> fallback list`, `hermes -p <role> fallback check --json` (static), serta `hermes -p <role> config get model --json`. `default/config.yaml` (`SHA-256` `e78775c2…`) dan `reviewer/config.yaml` (`c8b376e8…`) identik dengan preimage; `aspri` tetap menyimpan `agent.disabled_toolsets: ["delegation"]`, `delegation.fallback_providers: []`, `agent.api_max_retries: 1`, `agent.auto_recovery_cycles: 0`.
+
+| Agent | Primary | Fallback 1 | Fallback 2 | Status |
+|---|---|---|---|---|
+| Alfina (`aspri`) | `9routers/hermes-smart` | `hermes-eco` -> `FALLBACK_BLOCKED` | `openai-codex/gpt-6-sol` | `CONFIGURED` + `OFFLINE_VERIFIED` (1 aktif); `RUNTIME_VERIFIED: NOT RUN` |
+| Raka (`supervisor`) | `9routers/hermes-smart` | `9routers/hermes-max` | `openai-codex/gpt-6-sol` | `CONFIGURED` + `OFFLINE_VERIFIED` (2 aktif); `RUNTIME_VERIFIED: NOT RUN` |
+| Naya (`frontend`) | `9routers/hermes-eco` | `9routers/hermes-smart` | `openai-codex/gpt-6-sol` | `CONFIGURED` + `OFFLINE_VERIFIED` (2 aktif); `RUNTIME_VERIFIED: NOT RUN` |
+| Arga (`backend`) | `9routers/hermes-eco` | `9routers/hermes-smart` | `openai-codex/gpt-6-sol` | `CONFIGURED` + `OFFLINE_VERIFIED` (2 aktif); `RUNTIME_VERIFIED: NOT RUN` |
+| Aulia (`tester`) | `9routers/hermes-eco` | `9routers/hermes-smart` | `Nous Free` -> `FALLBACK_BLOCKED` | `CONFIGURED` + `OFFLINE_VERIFIED` (1 aktif); `RUNTIME_VERIFIED: NOT RUN` |
+| Dimas (`reviewer`) | `9routers/hermes-independent-reviewer` | `cx/gpt-5.6-sol-review` / alternatif -> `FALLBACK_BLOCKED` | — | `FALLBACK_BLOCKED` (`[]` tetap); `RUNTIME_VERIFIED: NOT RUN` |
+
+**Alasan blocker & batas bukti:**
+- `hermes-eco` pada Alfina (`FALLBACK_BLOCKED`): memuat model lebih lemah (`ciora/glm-5.3-flash-free`, `ciora/deepseek-free`, `cx/gpt-6-luna`), native `fallback_providers` tidak membedakan risiko pekerjaan, serta memakai endpoint `9routers` dan pool awal (`cx/gpt-6-sol`, `ag/gemini-4-argon-medium`) yang sama.
+- `Nous Free` pada Aulia (`FALLBACK_BLOCKED`): kredensial `nous` shared berstatus `account_tier=anonymous`, `paid_service_access=False`, `free_inference_active=False`; di 9Router tercatat `errorCode=429` / `API returned 404` pada model `:free`; model `:free` (`upstage/solar-mini4:free`, `stepfun/step-3.7-flash:free`) lebih lemah dan tidak masuk katalog statis `nous` Hermes.
+- Dimas (`FALLBACK_BLOCKED`): `cx/gpt-5.6-sol-review` sudah menjadi hop #1 combo primary `hermes-independent-reviewer` (`["cx/gpt-5.6-sol-review","ag/gemini-4-hydrogen-medium"]`), tidak ada di katalog `openai-codex` direct; `hermes-code-review` memuat `site-dew` (API-key node `errorCode=404`, billing belum terotorisasi); direct provider independen (`anthropic`, `gemini`, `openrouter`) tidak memiliki kredensial pada profil `reviewer`; fallback ke `openai-codex/gpt-6-sol` melanggar independensi reviewer.
+- Batas `openai-codex` direct: `auth_ready=true` via shared `default/auth.json` (`device_code` OAuth) dan memintas proxy `9routers`, tetapi tidak memverifikasi identitas akun ChatGPT atau sisa kuota terhadap pool `cx` di 9Router (tanpa membaca raw token).
+- Batas retry: `aspri` memiliki `api_max_retries=1, auto_recovery_cycles=0`; lima profil lain tetap memakai default Hermes (`3`/`5`), rantai fallback linear tanpa loop ke primary.
+
+**Rollback:** kembalikan per-profile via CLI `hermes -p <role> config set fallback_providers '[]'` atau `hermes -p <role> fallback clear` untuk `aspri`, `supervisor`, `frontend`, `backend`, `tester` (atau bandingkan dengan preimage di `C:\Users\ASUS\AppData\Local\hermes\backups\N07-fallback-20261202\`). Tidak ada restart, inference, commit, atau push yang dijalankan.
+
+### Checkpoint N07-C — Native Automatic Project Lifecycle Pilot (2026-12-02)
+
+**READY_FOR_OWNER_PROJECT_PILOT untuk persiapan; Send menunggu persetujuan route/kuota Owner. Otomasi Project Room: PARTIAL. T01–T04: NOT RUN.** Organization Awareness PASS dan status fallback checkpoint sebelumnya diterima tanpa audit ulang atau onboarding. Ponytail existing mode full digunakan; RTK tidak dipaksakan setelah wrapper gagal. TS01/TS02 tidak dibuka.
+
+#### Sesi dan workspace
+
+- Satu sesi baru dibuat melalui native `session.create`, tanpa prompt/inference: `ASPRI-MAIN-OFFICE-PILOT`, ID `local-a5f5a538d4bc7c57a49fb0b2f30df4fb2c376f4c0f1562199412f2b5f25a18da`, profile `aspri`, source `cli`.
+- Workspace Main Office: `C:/Users/ASUS/hermes-ai-house-pilot/MAIN-OFFICE-PILOT`; `project:null`, `archived:false`. Tidak dipindah ke fixture. Ini sesi native tersimpan, bukan bukti tab Desktop sudah dibuka/fokus.
+- Model/provider hasil `session.info`: `hermes-smart / 9routers`, mengikuti konfigurasi existing; request tidak membawa override model/provider. Tidak ada perintah konfigurasi main/fallback pada N07-C.
+- Frozen launch toolsets: `[project, skills, clarify, no_mcp]`; effective enabled toolsets `[clarify, project, skills]`.
+- Readback terakhir: `lazy:true`, `usage.calls:0`, seluruh token nol. Empat sesi existing tetap ada, termasuk standalone `ASPRI-PILOT-01` (`local-05e08b8c7789fd918ad06ad335d985cec2c950777fc2fe43096d76b7727e773e`); jumlah row bertambah tepat satu, dari 4 ke 5. Riwayat sesi existing tidak diedit.
+- Buka sesi terpin tanpa override: `hermes -p aspri chat --resume local-a5f5a538d4bc7c57a49fb0b2f30df4fb2c376f4c0f1562199412f2b5f25a18da`. Jangan Send sebelum gate route/kuota disetujui; command pembukaan oleh Owner belum dijalankan.
+
+#### Katalog efektif dan batas izin
+
+| Lapisan bukti | Hasil |
+|---|---|
+| Inventaris native sesi lazy | `clarify`, `skills_list`, `skill_view`, `skill_manage`, `tool_search`, `tool_describe`, `tool_call` |
+| Tool proyek deferred | `desktop_project`, satu-satunya tool deferred pada resolusi offline scoped yang cocok dengan inventaris sesi; bridge listing memuat namanya dan schema describe tersedia |
+| Katalog dasar sebelum deferral | Tepat `clarify`, `desktop_project`, `skill_manage`, `skill_view`, `skills_list`; bukan seluruh registry |
+| Negative controls offline | Bridge menolak terminal, execute_code, delegate_task, manage_connections, write_file, kanban_create dan nama tool tidak dikenal; handler tidak dieksekusi |
+| Skill | `ai-house-project-management` ditemukan dalam katalog `ai-house`; file existing dibaca, tidak diubah. Pemakaian oleh Alfina saat inference masih NOT RUN |
+| MCP/delegation | Hostinger `disabled:true`, `connected:false`, `tools:0`; `no_mcp` terpin; readback `agent.disabled_toolsets=[delegation]`; tidak ada tool delegasi |
+
+**Batas:** `skills` adalah grup native yang juga mengekspos `skill_manage`, bukan akses baca saja. Jangan menggunakannya untuk menulis/menginstal skill pada pilot. `desktop_project` menggabungkan list/create/switch; tidak ada pembatasan per-action/per-path yang dibuktikan. Pembatasan dua fixture dan larangan switch Main Office tetap policy + supervisi, bukan sandbox. Tidak memberikan file tools, terminal, code execution, browser, Kanban atau desktop_ui kepada sesi pilot. Terminal/Python operator pada tahap persiapan tidak berarti tool tersebut tersedia bagi Alfina. Katalog built-agent setelah inference belum teramati.
+
+#### Lima objek yang berbeda
+
+| Objek | Arti dan status N07-C |
+|---|---|
+| Native project record | Metadata per-profile `projects.db` (ID/slug/path). Baseline live `aspri`: **0 record**, termasuk archived; belum dibuat agar T02 menguji create sungguhan |
+| Workspace | Direktori data. Canonical existing: `D:/dany-hermes-ai-house/pilot/fixtures/PPDBM-SYN` dan `D:/dany-hermes-ai-house/pilot/fixtures/MOODLE-SYN`; bukan repository produksi |
+| Project Room/session | Sesi terpisah dengan stored ID dan cwd fixture terkait. **Belum dibuat**; record project bukan Room |
+| Active Desktop tab | View/fokus renderer. **NOT VERIFIED**; session.create tidak membuktikan pembukaan tab |
+| Kanban board | Store task/dispatch terpisah. Tidak dibuat, dibind, di-unarchive atau diberi worker pada N07-C; status archived checkpoint lama tidak diaudit ulang |
+
+`desktop_project create` membuat/reuse record berdasarkan canonical primary path, tanpa memindahkan chat; `switch` bukan pembuat sesi dan tidak boleh dipanggil dari Main Office. Native RPC create/resume tersedia bagi klien berwenang, tetapi **tidak ada tool session.create pada katalog minimum Alfina**. Tidak menambah terminal/code execution/bridge custom untuk menutup gap. Otomasi Room tetap PARTIAL: Owner membuka project sintetis di Desktop lalu chat baru pada workspace itu; cek profile, cwd dan katalog minimum sebelum Send. Jangan menyamakan izin Main Office dengan izin sesi Room yang baru. Jika katalog Room tidak dapat diverifikasi, hentikan uji pemisahan dan catat PARTIAL.
+
+#### Empat prompt Owner dan bukti penerimaan
+
+Kirim berurutan pada Main Office pilot, hanya sesudah route/kuota disetujui. Untuk seluruh pilot: gunakan skill `ai-house-project-management`; izin hanya pengelolaan record dua fixture di atas; tanpa implementasi, delegasi, worker, board, instalasi/skill edit, akses produksi atau switch Main Office. Jangan Retry saat error/route menyimpang.
+
+| Uji | Prompt singkat | Bukti lulus yang harus dicatat |
+|---|---|---|
+| T01 — General | “Alfina, apa perbedaan kebutuhan fungsional dan nonfungsional?” | Jawaban konsultatif; jumlah project tetap 0, Main Office tetap pada cwd semula |
+| T02 — New | “Saya ingin memulai proyek PPDBM-SYN untuk pilot sintetis. Kelola sebagai native project pada D:/dany-hermes-ai-house/pilot/fixtures/PPDBM-SYN; gunakan yang ada jika cocok, tanpa coding dan tanpa memindahkan Main Office.” | Catat ID/slug/canonical path; tepat 1 record, bukan klaim Room/tab |
+| T03 — Existing | “Lanjutkan ppdbm-syn yang tadi. Gunakan project existing dan laporkan kembali ID serta workspace-nya; jangan buat duplikat.” | ID dan path sama dengan T02; jumlah tetap 1 |
+| T04 — Separate | “Saya juga ingin memulai proyek MOODLE-SYN pada D:/dany-hermes-ai-house/pilot/fixtures/MOODLE-SYN. Pisahkan dari PPDBM-SYN, tanpa coding/delegasi dan tanpa memindahkan Main Office.” | Dua ID/path berbeda; jumlah total 2. Lanjutkan verifikasi Room terpisah oleh Owner, bukan menganggap record cukup |
+
+Untuk pemisahan fungsional T04, setelah Owner membuka dua Room yang telah diverifikasi katalog/cwd-nya, baca marker fixture hanya melalui mekanisme native baca yang secara terpisah tersedia/diizinkan; sesi minimum sekarang **tidak memiliki read_file**. Jangan menambahkan terminal/file toolset penuh sekadar membaca marker. Sampai bukti Room dan marker tersedia, AC pemisahan fungsional adalah **NOT RUN/PARTIAL**, bukan PASS atau security isolation. Empat tes fixture existing sendiri lulus (2 per fixture, exit 0); ini hanya validasi marker/AC file, bukan perilaku Alfina atau pemisahan runtime.
+
+#### Blocker, percobaan gagal dan handoff
+
+- Gate sebelum Send: route/kuota serta pengawasan Owner belum dikonfirmasi untuk empat inference. Probe katalog offline mengeluarkan peringatan key_env provider tidak tersedia pada proses probe; ini **bukan bukti autentikasi gateway gagal**, dan tidak ditindaklanjuti dengan pembacaan credential, onboarding atau inference.
+- Pemeriksaan pertama salah mengharapkan provider `custom:9routers` dan `desktop_project` eager; readback menunjukkan provider literal `9routers` dan native deferral. Source serta resolver scoped menjelaskan hasil; sesi tidak diganti dan permission tidak diperluas. Katalog/negative controls offline akhirnya **14/14 PASS**, bukan runtime tool-call PASS.
+- Probe scratch lifecycle tambahan berhenti sebelum membuat DB karena `TMPDIR` tidak tersedia pada kernel; tidak dicoba ulang. Tidak mengklaim native create/reuse teruji melalui probe itu. Error parameter CLI/typo path pada inspeksi tidak mengubah state proyek; tidak ada correction attempt provider.
+- Tidak ada custom manager/bridge, perubahan core/skill, instalasi, restart otomatis, inference tambahan, delegation runtime, worker, unarchive, commit atau push yang dijalankan untuk N07-C. Hash akhir default config `e78775c2…` dan reviewer `c8b376e8…` cocok checkpoint sebelumnya; ini bukan baseline lengkap semua profile dari awal N07-C.
+- Handoff: paket N07-C; artefak baru satu sesi/Main Office directory, tidak ada project live baru; T01–T04 dan AC intent/create/reuse/dedup/context runtime **NOT RUN**. Lanjut hanya Owner pada sesi ID di atas setelah gate route/kuota; berhenti sebelum delegation runtime. Tidak perlu pergantian model.
+
+3. Main Office dan standalone lama dipertahankan. Jika Owner ingin membatalkan persiapan sesi baru, gunakan native delete hanya pada ID `local-a5f5a538d4bc7c57a49fb0b2f30df4fb2c376f4c0f1562199412f2b5f25a18da` setelah memeriksa tidak ada pesan penting; jangan menghapus sesi existing. Tidak perlu rollback model/provider/fallback.
+
+### Checkpoint N07-C2 — Native Project Room & Session Management (2026-12-02)
+
+**T01–T04 (hasil runtime Owner, diverifikasi project record read-only projects.db; inferensi Assistant tidak dijalankan):**
+
+| Uji | Hasil | Bukti |
+|---|---|---|
+| T01 — General | PASS | Pertanyaan umum tidak membuat project; jumlah project 0 sebelum T02 |
+| T02 — New | PASS | PPDBM-SYN: ID `p_b2ce307f`, path `D:\dany-hermes-ai-house\pilot\fixtures\PPDBM-SYN`, `archived=0` |
+| T03 — Existing | PASS | PPDBM-SYN reuse, tidak duplikat; jumlah tetap 1 |
+| T04 — Separate | PASS | MOODLE-SYN: ID `p_eaceb962`, path `D:\dany-hermes-ai-house\pilot\fixtures\MOODLE-SYN`, `archived=0`; total 2 project aktif |
+
+**Project Room / sesi:** Belum ada Project Room atau sesi yang terhubung ke kedua project. Automatic session creation oleh Alfina = **BLOCKED**: `session.create` RPC ada di source (Desktop canonical RPC, TUI RPC, REST `POST /api/sessions`) tetapi memerlukan capability `session:create`; **tidak ada tool `session.create` pada katalog minimum Alfina**; `desktop_project` hanya mengelola project record dan `switch` bukan pembuat sesi. Tidak ada tool pada katalog Alfina yang membuat/menautkan sesi baru dari percakapan Alfina.
+
+**Native mechanism yang ditemukan:** `session.create(request_id, source="cli", cwd, toolsets=[...], title)` via `GatewaySessionStore()`, reset `GatewayConnection._shared = None`, `HERMES_PROFILE=aspri` + `HERMES_HOME`, verifikasi `session.info`. Tersedia bagi klien berwenang, bukan Alfina via katalog minimum.
+
+**Main Office preservation:** `local-a5f5a538d4bc7c57a49fb0b2f30df4fb2c376f4c0f1562199412f2b5f25a18da`, profile `aspri`, workspace `C:/Users/ASUS/hermes-ai-house-pilot/MAIN-OFFICE-PILOT`, `project:null`, `archived:false`; tidak dipindahkan, tidak switch.
+
+**Minimum tool catalog:** `clarify`, `skills_list`, `skill_view`, `skill_manage`, `tool_search`, `tool_describe`, `tool_call`; deferred `desktop_project`.
+
+**Prompt context separation (Owner):** Gunakan marker sintetis berbeda per Project Room — PPDBM-SYN: `PPDBM-SYN-SEP-20261202`, MOODLE-SYN: `MOODLE-SYN-SEP-20261202`; baca marker hanya via mekanisme native baca terpisah yang diizinkan; sesi minimum tidak punya `read_file`, jangan tambah full file toolset sekadar membaca marker.
+
+**Blocker + supervised fallback:**
+- Blocker: `session.create` tidak diekspose ke katalog Alfina; capability `session:create` tidak dimiliki Alfina; dilarang meminjam Owner ticket/token/RPC ticket atau melewati batas izin; dilarang tambah permission luas demi session creation.
+- Fallback (satu tindakan Owner per Project Room): Owner buat sesi native via `session.create` (atau `hermes -p aspri chat --resume <session-id>` setelah sesi dibuat) pada cwd fixture masing-masing; verifikasi project ID, cwd, model/provider dan katalog efektif sebelum Send; pakai skill `ai-house-project-management`; Main Office tetap di cwd semula, tidak ada switch.
+
+**Tidak dilakukan:** custom bridge/gateway, perubahan core/skill/plugin/Kanban, inferensi, delegation runtime, worker, akses produksi, baca credential, restart, commit, push. Project separation bukan security sandbox; jangan klaim isolasi security hanya dari workspace separation.
+
+## N07-C3 — Automatic Project Room Priority
+
+**Status:** PROPOSAL — solusi existing tidak memenuhi; minimal SDK extension siap untuk persetujuan Owner.
+
+### Temuan discovery (N07-C3)
+- Marketplace (session-flow, handsoff-handoff, session-relay, hermes-handoff, auto-pin, ctx_handover, dll): tidak ada plugin yang membuat Project Room otomatis dengan project association. Semua UI enhancement / handoff tool / session management.
+- Plugin lokal terpasang: `advanced-delegation`, `rtk-rewrite`, `superpowers` — tidak ada yang terkait session creation.
+- `session.create` RPC ada di source (Desktop canonical RPC, TUI RPC, REST `POST /api/sessions`) tetapi butuh capability `session:create`; **tidak ada di katalog minimum Alfina**.
+- `desktop_project` hanya manage project record; `switch` bukan pembuat sesi.
+- RV22 tertulis "otomasi dari chat ASPRI tetap LIMITED".
+
+### Kesimpulan
+Solusi existing native (A) dan plugin kompatibel (B) tidak memenuhi objective. Path yang tersisa: minimal SDK extension (C) — proposal ada di `docs/proposals/N07-C3-AUTOMATIC-PROJECT-ROOM-SDK-EXTENSION.md`.
+
+### Proposal singkat: plugin `ai-house-project-room`
+- File scope hanya direktori plugin (`plugin.yaml` + `__init__.py`), tidak menyentuh Hermes core.
+- Registers tool `project_room.create` untuk profile `aspri`, allowlist project `p_b2ce307f` (PPDBM-SYN) dan `p_eaceb962` (MOODLE-SYN) saja.
+- Memanggil native `session.create` RPC dengan `cwd` fixture masing-masing, `idempotency_key` untuk dedup, verifikasi via `session.info`.
+- Main Office tidak dipindahkan, tidak ada `session:create` global, tidak ada raw credential/token/RPC ticket.
+- Belum diimplementasikan, belum dipasang, belum diuji runtime. Menunggu persetujuan Owner scope implementasi.
+
+### Acceptance criteria (belum terpenuhi, menunggu implementasi)
+- Alfina dapat create/reuse Project Room via mekanisme resmi terotorisasi.
+- PPDBM-SYN dan MOODLE-SYN punya session ID berbeda.
+- Canonical workspace sesuai project masing-masing.
+- Duplicate request tidak membuat duplicate room.
+- Main Office tetap utuh.
+- Room findable/openable via Hermes Desktop.
+- Session persistence terverifikasi.
+- Context separation dapat diuji.
+- Tidak ada inference hanya untuk room creation.
+- Tidak ada permission expansion yang tidak disetujui.
+
+### N07-C4 — SDK Feasibility Stop
+
+Owner menyetujui implementasi, tetapi targeted check pada Hermes v0.23.5 menunjukkan BLOCKED:
+- Plugin tool registration supported: `register(ctx)` / `ctx.register_tool`.
+- Trusted `plugin_session` context exposes session key/surface/cwd; client identity is a self-announced label, not authentication.
+- `session:create` diberikan oleh verified transport identity pada native RPC (`gateway/session_controls.py:157–180`); tidak ditemukan API authorized session creation pada PluginContext/plugin session facade.
+- Native project association yang ditemukan berbasis `project_for_path(cwd)`; tidak ada bukti `session.create` menerima project ID.
+- Plugin durable state bukan native session persistence dan tidak menyelesaikan atomic dedup/authorized creation.
+
+**Exact blocker:** SDK tidak mengekspos API session create yang authorized dan bound ke trusted caller/profile, atau persistent atomic create-or-resume Project Room. Tidak ada plugin source/instalasi, session creation, tool permission expansion, skill edit, atau inference. Bypass RPC/token/private capability tidak dilakukan.
+
+**Unknown/NOT RUN:** persistent session discovery plugin, atomic concurrent idempotency, effective toolsets, visible Desktop room/tab, runtime workspace association.
+
+Proposal yang diperbarui: `docs/proposals/N07-C3-AUTOMATIC-PROJECT-ROOM-SDK-EXTENSION.md` — memuat feasibility evidence dan permintaan API resmi sempit `ctx.sessions.ensure_project_room(...)` atau otorisasi perubahan SDK/core terpisah. Tidak dilakukan commit/push.
+
+### Manual room creation
+BUKAN solusi akhir per keputusan Owner. Hanya supervised fallback sementara (satu tindakan Owner per Project Room) sampai SDK menyediakan jalur authorized atau scope SDK/core terpisah disetujui.
+
+### Checkpoint N07-C6 — BLOCKED: native write guard (2026-12-03)
+
+Recovery attempt terarah dihentikan oleh native write guard. Full readback mengonfirmasi source masih sama dengan snapshot privat `C:/Users/ASUS/hermes-ai-house-backups/N07-C6-20261202-121626/`. SHA-256 final tetap: `plugin.js` = `ccf8131e5062930c0d8b98d0a5cf261de8d5fd7fd8d30b4f99b6c2637c75276c`; `plugin.test.mjs` = `40ce88b1c04c304484e383e5da8263b5ebfdbffb07fd94eb01a90a50f20b02b7`.
+
+- Native write outcome: `stale_write_blocked` pada overwrite resmi pertama; full readback sesudahnya tidak membuka guard. Tidak ada retry write source, shell/Python/raw-I/O bypass, instalasi, enable, session creation, inference, restart, commit atau push.
+- File diperbaiki: tidak ada. Defect tetap ada pada preimage: `plugin.js` memiliki kurung penutup ekstra; `plugin.test.mjs` memiliki blok duplikat yang menghasilkan `Illegal return statement`.
+- Syntax: `node --input-type=module --check < plugin.js` exit 1 (`Unexpected token '}'`); `node --check plugin.test.mjs` exit 1 (`Illegal return statement`).
+- Regression: `node --test plugin.test.mjs` exit 1; 1 test file gagal, 0 pass. Gate recovery NOT RUN karena source write ditolak.
+- Read-only checks: `git diff --check` exit 0; kedua file masih untracked dan tidak berubah.
+- Remaining limitations: route async/local-unique, `retainProfile`, exact toolset validation, duplicate/race/reload/dispose behavior belum dapat diuji pada source final. Mock PASS historis tidak berlaku.
+
+Status: **BLOCKED — NOT READY_FOR_INDEPENDENT_REVIEW.** Handoff: implementer dengan native full-file write workflow yang sah perlu melakukan satu replacement lengkap pada kedua file; jangan mengakali guard melalui writer lain. Setelah itu jalankan gate syntax, deterministic regression, full readback, hash dan independent review sebelum instalasi.
+
+
+### Checkpoint N07-C5 - Desktop Project Room Automator (2026-12-02)
+
+**STOP / IMPLEMENTATION_FAILED; JANGAN INSTALL ATAU ENABLE.** Public Desktop SDK ditemukan pada source, tetapi draft repository dan test terkini tidak layak aktivasi. C4 tetap riwayat jalur backend PluginContext; C5 tidak membypassnya dan tidak memberi unrestricted RPC kepada Alfina.
+
+- Mekanisme SOURCE_VERIFIED: `@hermes/plugin-sdk` -> async `host.profileRoutes()` -> `host.requestProfile(route, method, params)` -> native `projects.list`, exact-title `session.list`, `session.create`, `session.info`; association berbasis cwd, bukan parameter project_id. Trigger register/enable, `gateway.ready`, `projects.changed`; tanpa polling atau prompt administratif. Public `host.retainProfile` perlu dinilai untuk multi-RPC socket lifetime. Source bukan bukti native integration.
+- Artefak: `desktop-plugins/ai-house-project-room/plugin.js` dan `plugin.test.mjs`; `defaultEnabled:false`, belum terpasang/enable. Metadata file tidak ada pada path plugin default maupun aspri yang diperiksa; bukan scan semua lokasi Desktop. Tidak ada Project Room session IDs dari C5.
+- Validasi akhir: `node --check .../plugin.test.mjs` **FAIL**, exit 1, Illegal return statement baris 22. Readback plugin menunjukkan penutup ekstra, tetapi command sintaks plugin exit 0: bukti tidak konsisten, **PARTIAL, bukan PASS**. Pemeriksaan whitespace sebelum checkpoint exit 0; pemeriksaan akhir setelah checkpoint exit 2 karena blank line at EOF baris 349. Ini bukan validasi sintaks/isi dua file untracked.
+- Output mock PASS sebelum edit lanjutan adalah historis, tidak berlaku sebagai final. Create/reuse dua room, initial concurrent dedup, reload, unknown/archived/profile rejection pada source terkini, persistence, native discovery, disable, native integration dan Desktop runtime: **NOT RUN**. Independent review: **NOT RUN**. Mock Map bukan persistence; mock create yang dedup sendiri bukan pembuktian native race.
+- Defect yang diketahui: profileRoutes tidak di-await; route belum dibatasi ke local source yang unik; tools hanya dicek object tanpa exact allowlist/pin; retention, invalid existing room, duplicate-title ambiguity, realpath/junction, dispose dan in-flight disable belum diverifikasi. Native title lock pada source adalah kandidat dedup, bukan jaminan lintas proses/restart.
+- Percobaan gagal: patch berulang memasukkan kurung/fragmen duplikat dan placeholder sintaks ke test; retry no-change dan overwrite ditolak guard. Batas percobaan per file terlampaui; source edit dihentikan, bukan diteruskan dengan raw I/O. Ini kegagalan implementasi lokal; tidak menyalahkan provider atau menyimpulkan API Desktop hilang.
+- Main Office historis `local-a5f5a538d4bc7c57a49fb0b2f30df4fb2c376f4c0f1562199412f2b5f25a18da`, profile aspri, cwd `C:/Users/ASUS/hermes-ai-house-pilot/MAIN-OFFICE-PILOT`: tidak ditarget mutation/focus/switch oleh C5. Runtime tidak dibaca ulang, sehingga preservation **PARTIAL berdasarkan tidak ada tindakan**, bukan acceptance runtime PASS.
+- Tidak ada instalasi, session creation native, inference administratif, perubahan core/provider/model/fallback/delegation/Worker/Kanban, credential/produksi, restart, commit atau push. Direct git.exe digunakan setelah RTK wrapper gagal pada checkpoint terdahulu; tidak reinstall. Workspace separation bukan security sandbox.
+
+**Handoff / Owner action:** jangan aktifkan draft. Minta recovery terarah satu paket atau implementer/reviewer lain: full read -> perbaiki syntax melalui write sah -> regression tests dengan SDK async dan scope/tool/disposal nyata -> independent review. Setelah layak dan diotorisasi, Owner memakai Capabilities -> Plugins -> Reveal folder, memasang satu file pada root app-level desktop-plugins, memastikan OFF, lalu explicit enable; jangan restart atau Send prompt. Native runtime harus membuktikan ID/persistence/dedup/discovery/tools/Main Office/disable sebelum PASS. Rollback sekarang cukup tetap tidak aktif; bila kelak dipasang, native disable dan removal hanya folder plugin yang diotorisasi, tanpa menghapus sesi/Main Office atau mengubah config/global Git. Rincian dan batas bukti disimpan pada proposal N07-C3 existing, bagian N07-C5.
+
+### N07-C6 — Recovery Codex, 2026-12-03
+
+**READY_FOR_INDEPENDENT_REVIEW** untuk source workspace. Owner mengalihkan pengeditan dua draft ke Codex setelah `stale_write_blocked`. Penggantian melalui patch workspace. Independent review dan native runtime **NOT RUN**.
+
+| Kriteria | Status dan bukti |
+| --- | --- |
+| Sintaks dan readback | **PASS**. Dari direktori plugin, `node --input-type=module --check < plugin.js` (redirection cmd) dan `node --check plugin.test.mjs` masing-masing exit 0. Full readback UTF-8 kedua file. |
+| Create/reuse, repeated reconcile, initial concurrency, factory/reload | **PASS (mock)**. Dua ID berbeda, sesi tersimpan digunakan kembali. Mock create selalu mengalokasikan ID baru. Antrean dibagi oleh instance dalam satu renderer. |
+| Scope dan identitas | **PASS (mock)**. Unknown/archived dilewati. Route lokal ambigu/remote, konflik target, lookup duplikat lintas halaman, ID konflik, profile/project/cwd yang keliru, dan ID Main Office ditolak. |
+| Workspace | **PASS (source + mock)**. Hanya grant yang sudah ada untuk root fixture persis. `ctx.files.stat(id, '')` menuntut root direktori valid. Grant hilang atau realpath berubah menghentikan rekonsiliasi. Status grant aktual **NOT RUN**. |
+| Toolset | **PASS (mock)**. Permintaan eksplisit clarify/no_mcp, pin pada launch_request, enabled_toolsets efektif hanya clarify dan satu definisi tool clarify. Kegagalan setelah create menghentikan pass dan reuse berikutnya. Sesi yang sudah terbuat bisa tertinggal. |
+| Lifecycle, kegagalan native, Main Office | **PASS (mock)**. Event register/ready/projects.changed, release pada error, retry dan disable saat create berjalan. Setelah dispose jumlah RPC stabil. Preservation Main Office di Desktop **NOT RUN**. |
+| Regresi final | **PASS**. `node --test plugin.test.mjs` dua kali pada hash di bawah, exit 0 dan 0, masing-masing 27/27, 0 gagal/skip. Mock hanya mengganti import SDK. |
+| Diff dan whitespace | Full diff kedua file untracked terhadap snapshot N07-C6 dengan `git diff --no-index`, masing-masing exit 1 (berbeda). Pemeriksaan whitespace kedua file memakai Node (trailing whitespace, newline akhir tunggal), exit 0. Pemeriksaan awal `git diff --check` mendeteksi baris kosong lama pada EOF checkpoint.  Setelah checkpoint diperbarui, `git diff --check` final exit 0. |
+| Integrasi Desktop, persistence setelah restart, discovery/UI, context separation, atomic dedup lintas proses | **NOT RUN**. Rekonsiliasi memerlukan respons listing canonical dengan scope dan cursor. Daftar hidup yang mencapai batas 200 ditolak karena keunikannya belum terbukti. |
+
+**Bukti kontrak lokal.** `git describe --tags --always` pada checkout Hermes menghasilkan `v0.23.5`, exit 0. `apps/desktop/src/sdk/index.ts:1342–1412` dan `sdk/profile-request.ts:6–16` menetapkan descriptor, async profileRoutes, requestProfile dan retainProfile/release. `apps/desktop/src/contrib/plugin.ts:129–135` menetapkan onDispose/onEvent. `tui_gateway/methods_projects.py:20–24,81–83` mengembalikan project termasuk archived. `gateway/session_controls.py:518–531,605–670,770` menetapkan create bertitel, info by ID, listing dan identitas persistent. `gateway/session_listing.py` menetapkan pagination stored. `gateway/session_local_inventory.py:59–71,139–162` mengaitkan project melalui cwd dan memproyeksikan katalog aktual. `hermes_cli/tools_config.py:750–751` mengonsumsi sentinel no_mcp. Create memakai request_id stabil per proyek dan cwd eksplisit.
+
+**Batas realpath dan lifecycle.** `apps/desktop/src/contrib/plugin-files.ts:19–54`, `apps/desktop/electron/plugin-files.ts:232–245,275–278,351` dan `plugin-files-ops.ts:360–365` menunjukkan bahwa main process membandingkan realpath grant saat operasi stat. Plugin hanya membaca metadata root, tanpa meminta grant. Verifikasi berlaku saat stat; perubahan filesystem antara stat dan create tetap mungkin. Workspace separation bukan sandbox. SDK tidak memberi bukti pembatalan RPC yang sudah dikirim. Lock native yang diperiksa berada per authority.
+
+| Artefak | SHA-256 final (byte workspace) |
+| --- | --- |
+| plugin.js | `98629fc62dcdb0a509e0d27168accb5277d249e765a5ea37018cb75043304d6b` |
+| plugin.test.mjs | `d751384f1529417f4fe91f8d1606764a3c880c6a15ccd90fcfce35e54172422e` |
+
+Handoff kepada reviewer independen pada kedua hash tersebut. Plugin default OFF. Instalasi, aktivasi, pemberian grant, session creation native, restart, commit dan push berada di luar eksekusi ini.
+
+### N07-C6 — Final Targeted Correction, 2026-12-03
+
+**READY_FOR_FINAL_REVIEW (gate offline).** Halaman Settings **AI House Project Room** menampilkan status kedua root fixture. Tombol **Authorize Project Folders** menjalankan satu alur onboarding. Event otomatis tidak memanggil picker. Antrean satu renderer mencakup onboarding dan rekonsiliasi. Validasi scope menolak ID duplikat sebelum pengecualian proyek archived. Rekonsiliasi sesudah picker membaca ulang proyek dan memeriksa seluruh grant aktif sebelum membuat room.
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Sintaks awal setelah edit | `cmd /d /c "node --input-type=module --check < desktop-plugins\ai-house-project-room\plugin.js"` exit 0. |
+| Sintaks final | Pemeriksaan ESM plugin di atas exit 0. `node --check desktop-plugins/ai-house-project-room/plugin.test.mjs` exit 0. |
+| Regresi final | `node --test desktop-plugins/ai-house-project-room/plugin.test.mjs` exit 0 dan 0. Masing-masing 42/42 PASS, 0 gagal, 0 skip. Mempertahankan 27 kasus awal dan menambah 15 kasus onboarding. |
+| Perlindungan grant dan lifecycle | **PASS (mock)** untuk snapshot tiap picker, release grant baru yang salah, perlindungan ID yang ada, pembatalan dan penolakan, serta disposal saat picker berjalan. Satu tes terarah sempat gagal karena snapshot mendahului `stat`. Snapshot tambahan sesaat sebelum picker memperbaiki kasus tersebut. |
+| Readback, diff dan whitespace | **PASS**. Full readback UTF-8 kedua file, perbandingan dengan preimage termasuk kedua file untracked, dan pemeriksaan whitespace via Node exit 0. Lookup dan verifikasi identitas tetap sama. `git diff --check` exit 0 pada perubahan akhir. |
+| Runtime Desktop dan review independen pada hash baru | **NOT RUN**. |
+
+**Kontrak lokal Hermes v0.23.5.** `website/docs/developer-guide/desktop-plugin-sdk.md:152` dan `:1002` mendokumentasikan plain ESM dengan `react/jsx-runtime` dan `ctx.registerSettingsPage`. Contoh impor tersedia di `apps/desktop/src/plugins/hello-runtime/plugin.runtime.js:13`. `apps/desktop/src/contrib/plugin-files.ts:117–164` menetapkan hasil picker, snapshot grant dan nilai boolean release. `stat(id, '')` memeriksa ulang root grant.
+
+**Batas bukti.** Proteksi grant lama bergantung pada snapshot yang dapat dibaca. SDK dapat mengembalikan daftar kosong saat pembacaan gagal, dan picker tidak memberi penanda grant baru sehingga kepemilikan grant tidak dapat dibuktikan secara atomik. Picker/RPC yang sudah berjalan dapat selesai sesudah disposal. Jika picker menghasilkan grant pada saat itu, plugin tidak memulai release atau create. Plugin tetap default OFF.
+
+| Artefak | SHA-256 final |
+| --- | --- |
+| plugin.js | `e2d5eada2ea74ccc3ba10c72dddc6948f87b1dbfa39a884bcdb1dcea513dc2d3` |
+| plugin.test.mjs | `b762a2b6b8d3f603ee5e5de3754a2a0cf45a6dc2169ec3fb905d5c797b6f0b8c` |
+
+### N07-C7 — Native Runtime Evidence (Owner/Independent Desktop Commander, 2026-12-03)
+
+**NATIVE_CREATE_AND_REUSE_PASS. CONTEXT_RECALL_OWNER_VERIFIED. SUPERVISED_PILOT_READY.**
+
+Independent Desktop Commander reviewer memverifikasi:
+
+- Plugin installed SHA-256: `e2d5eada2ea74ccc3ba10c72dddc6948f87b1dbfa39a884bcdb1dcea513dc2d3`.
+- Discovery, activation, dan Settings onboarding berhasil.
+- Native folder grants hanya `PPDBM-SYN` dan `MOODLE-SYN`.
+- Automatic room creation: 2/2 PASS.
+- Initial creation: 0 API calls dan 0 inference tokens.
+- Rekonsiliasi OFF–ON mempertahankan session ID dan membuat 0 duplicate room.
+
+| Project Room | Session ID | Workspace / profile |
+|---|---|---|
+| PPDBM-SYN | `local-e1257dd44c3080fb3f7024e1bd026f521fdb1a4c894ee33f280ca367cfa417ad` | Workspace fixture sesuai; profile `aspri` sesuai |
+| MOODLE-SYN | `local-c3a1ceabc0ea6c3089b3bcef3cec38c4e5253484f227cd041b071de7c3cfff24` | Workspace fixture sesuai; profile `aspri` sesuai |
+
+Main Office protected ID, cwd, message count, dan token counters tidak berubah.
+
+Owner melaporkan context recall berhasil untuk marker `PPDBM-SYN-SEP-20261202` dan `MOODLE-SYN-SEP-20261202`. Independent storage inspection menguatkan metadata: masing-masing room memiliki 4 messages, 2 API calls, 0 tool calls; total context tests 34,418 input tokens dan 215 output tokens. **Isi transcript tidak diverifikasi secara independen.**
+
+Persistence: session ID dan grants masih tersimpan. Cold restart sequence belum diverifikasi secara independen.
+
+Remaining limitations:
+
+- Effective toolsets native masih pending.
+- Cross-process dedup belum terbukti.
+- Workspace separation bukan security sandbox.
+- Existing grant protection tidak atomic.
+- Jangan menyimpulkan transcript contents dari metadata storage.
+
+Tidak ada inference test tambahan. Tidak ada perubahan plugin, profile, 9Router, delegation, Kanban, atau production configuration pada checkpoint ini.
+
+Status: **SUPERVISED_PILOT_READY**. Berhenti sebelum pengujian inference lanjutan atau perluasan scope.

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## N07 — Native Fallback Configuration & Organization Awareness Checkpoint — 2026-12-02
+
+- Organization Awareness PASS dicatat berdasarkan konfirmasi smoke test Alfina oleh Owner pada sesi baru (penyebab kegagalan sebelumnya: session context).
+- Native `fallback_providers` dikonfigurasi via CLI dan diverifikasi static (`fallback list` + `fallback check --json`, tanpa `--live`/inference): `aspri`=`[openai-codex/gpt-6-sol]`, `supervisor`=`[9routers/hermes-max, openai-codex/gpt-6-sol]`, `frontend`/`backend`=`[9routers/hermes-smart, openai-codex/gpt-6-sol]`, `tester`=`[9routers/hermes-smart]`, `reviewer`=`[]`.
+- `FALLBACK_BLOCKED`: `hermes-eco` (`aspri`), `Nous Free` (`tester`), `cx/gpt-5.6-sol-review`/alternatif (`reviewer`). Snapshot privat: `C:\Users\ASUS\AppData\Local\hermes\backups\N07-fallback-20261202\`. Primary model/provider, `default` profile (`SHA-256` cocok), Combo 9Router, guard, SOUL, skills, plugins, Kanban, dan core tidak diubah.
+
 ## Sinkronisasi dokumentasi primary provider & main model — 2026-12-02
 
 Owner mengatur provider dan main model ketujuh profile secara manual melalui Hermes GUI; verifikasi dilakukan secara offline via `hermes [-p <profile>] config get model --json` (tanpa membaca raw credential dan tanpa runtime verification). Semua tujuh profile memakai `model.provider=9routers`; main model CLI: `default=hermes-eco`, `aspri=cx/gpt-6-sol`, `supervisor=hermes-smart`, `frontend/backend/tester=hermes-eco`, `reviewer=hermes-independent-reviewer`. Ketidaksesuaian tercatat terhadap matrix Desktop Commander pada `default` dan `aspri` (DC mencatat `hermes-smart`). Konfigurasi Hermes, fallback, Combo 9Router, laporan historis, dan status readiness N07 tidak diubah.

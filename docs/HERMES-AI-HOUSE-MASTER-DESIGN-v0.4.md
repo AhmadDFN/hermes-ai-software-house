@@ -43,14 +43,19 @@ Custom gateway, control plane, ledger, dashboard, sandbox = DEFERRED. Kontrol bi
 | Role | Nama tampilan | ID profile | Model default (CLI readback) | Provider | Status |
 |---|---|---|---|---|---|
 | Default (root) | Default | default | hermes-eco (DC: hermes-smart) | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Executive Personal Assistant | Alfina | aspri | cx/gpt-6-sol (DC: hermes-smart) | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Technical Supervisor | Raka | supervisor | hermes-smart | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Frontend Engineer | Naya | frontend | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Backend Engineer | Arga | backend | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Quality Assurance Engineer | Aulia | tester | hermes-eco | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
-| Independent Reviewer | Dimas | reviewer | hermes-independent-reviewer | 9routers | OFFLINE_VERIFIED (manual GUI; runtime NOT RUN) |
+| Executive Personal Assistant | Alfina | aspri | hermes-smart | 9routers | OFFLINE_VERIFIED (primary & fallback static; runtime NOT RUN) |
+| Technical Supervisor | Raka | supervisor | hermes-smart | 9routers | OFFLINE_VERIFIED (primary & fallback static; runtime NOT RUN) |
+| Frontend Engineer | Naya | frontend | hermes-eco | 9routers | OFFLINE_VERIFIED (primary & fallback static; runtime NOT RUN) |
+| Backend Engineer | Arga | backend | hermes-eco | 9routers | OFFLINE_VERIFIED (primary & fallback static; runtime NOT RUN) |
+| Quality Assurance Engineer | Aulia | tester | hermes-eco | 9routers | OFFLINE_VERIFIED (primary & fallback static; runtime NOT RUN) |
+| Independent Reviewer | Dimas | reviewer | hermes-independent-reviewer | 9routers | OFFLINE_VERIFIED (primary; fallback FALLBACK_BLOCKED; runtime NOT RUN) |
 
-Catatan sinkronisasi: konfigurasi provider dan main model dilakukan manual oleh Owner melalui Hermes GUI dan diverifikasi secara offline via `hermes [-p <profile>] config get model --json` tanpa membaca credential. Ditemukan ketidaksesuaian pada `default` (`hermes-eco` CLI vs `hermes-smart` Desktop Commander) dan `aspri` (`cx/gpt-6-sol` CLI vs `hermes-smart` Desktop Commander); lima profile lain cocok. Tidak ada klaim runtime verification.
+Catatan sinkronisasi: konfigurasi provider dan main model dilakukan manual oleh Owner melalui Hermes GUI dan diverifikasi secara offline via `hermes [-p <profile>] config get model --json` tanpa membaca credential. Native `fallback_providers` per-profile dikonfigurasi pada N07 (maks 2 efektif, tanpa mengubah primary, `RUNTIME_VERIFIED: NOT RUN`):
+- `aspri`: `[openai-codex/gpt-6-sol]` (`hermes-eco` `FALLBACK_BLOCKED`: lebih lemah/risk-blind & satu proxy/pool awal).
+- `supervisor`: `[9routers/hermes-max, openai-codex/gpt-6-sol]`.
+- `frontend`, `backend`: `[9routers/hermes-smart, openai-codex/gpt-6-sol]`.
+- `tester`: `[9routers/hermes-smart]` (`Nous Free` `FALLBACK_BLOCKED`: `account_tier=anonymous`, `free_inference_active=false`, `404`/`429` pada 9Router, lebih lemah/risk-blind).
+- `reviewer`: `[]` (`FALLBACK_BLOCKED`: `cx/gpt-5.6-sol-review` identik dengan hop #1 primary combo dan tidak ada pada `openai-codex` direct; alternatif independen tanpa kredensial; fallback Codex umum melanggar independensi).
 
 | Documentation | on-demand subagent/skill | — | — | — | — |
 | Knowledge Manager | on-demand skill/aux | — | — | — | — |

@@ -4,7 +4,7 @@
 |----|---------|----------|---------|--------|----------------------|
 | B-01 | approvals.mode belum diverifikasi runtime (PARTIAL) | Menengah | 2026-12-01 | OPEN | Verifikasi di P04 |
 | B-02 | superpowers tidak pinned (drift risk) | Menengah | 2026-12-01 | OPEN | Pin revision sebelum pilot (D12) |
-| B-03 | Default profile punya fallback chain (1 entry); per-profile fallback belum dikonfigurasi; paid fallback butuh A2/A3 | Tinggi | 2026-12-01 | PARTIAL | N01: default fallback verified; per-profile = N05/N07 |
+| B-03 | Default profile punya fallback chain (1 entry); per-profile fallback N07: 5 org profiles CONFIGURED+OFFLINE_VERIFIED (1–2 entry), `reviewer`/`Nous Free`/`hermes-eco` FALLBACK_BLOCKED; runtime failover & paid fallback belum terverifikasi | Tinggi | 2026-12-02 | PARTIAL | Runtime failover smoke terpisah + onboarding provider independen untuk `reviewer` |
 | B-04 | max_in_progress=2 OFFLINE_VERIFIED pada ASPRI/Supervisor; effective dispatcher cap bergantung pada gateway launch profile, bukan worker profile config | Tinggi | 2026-12-01 | PARTIAL | N07-A: config set; effective enforcement RUNTIME_NOT_VERIFIED |
 | B-05 | auto_decompose=false VERIFIED pada 6 profile baru (N02); default profile masih true | Menengah | 2026-12-01 | PARTIAL | N02 config set verified; default untouched |
 | B-06 | auto_subscribe_on_create=false VERIFIED pada 6 profile baru (N02); default profile masih true | Rendah | 2026-12-01 | PARTIAL | N02 config set verified; default untouched |
@@ -22,6 +22,6 @@
 | B-22 | Protected completion enforcement | Menengah | 2026-12-01 | LIMITED | N06: review_dispatch=false (downstream QA card); binding hak penutupan masih policy |
 | B-23 | Dispatcher ownership: gateway launch profile tidak teridentifikasi; dispatcher menyapu semua board non-archived | Menengah | 2026-12-01 | OPEN | N07-B: board tetap archived; 0 task, 0 run. Tidak diuji dengan worker |
 | B-17 | MoA disabled pada enam profile organisasi (N06); default profile masih MoA enabled | Rendah | 2026-12-01 | PARTIAL | N06: moa.enabled=false per-profile; default tidak diubah; auxiliary reasoning N08 |
-| B-18 | Profile-specific fallback not verified | Menengah | 2026-12-01 | OPEN | N05/N07 |
+| B-18 | Per-profile fallback N07 CONFIGURED + OFFLINE_VERIFIED (`aspri`, `supervisor`, `frontend`, `backend`, `tester`); `reviewer` FALLBACK_BLOCKED; failover runtime NOT RUN | Menengah | 2026-12-02 | PARTIAL | Uji runtime terpisah + credential independen untuk Dimas |
 | B-19 | Credential inheritance between profiles not tested | Menengah | 2026-12-01 | OPEN | N05/N07 |
 | B-20 | Hostinger MCP in default profile; should not inherit to workers | Menengah | 2026-12-01 | OPEN | N06/N07 |
